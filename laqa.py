@@ -197,6 +197,154 @@ CATEGORY_REGEX_PATTERNS = {
     ]
 }
 
+CATEGORY_27_TAXONOMY = [
+    "Symptoms", "Prevention", "Diagnosis", "Staging", "Treatment",
+    "Medications", "Management", "Genetics", "Recovery", "Support",
+    "Epidemiology", "Pathology", "Classification", "Prognosis", "Risk Factors",
+    "Histology", "Screening", "Biomarkers", "Surgical Findings", "Clinical Trials",
+    "Recurrence", "Survival Statistics", "Imaging Findings", "Molecular Mechanisms",
+    "Anatomy", "Side Effects", "General"
+]
+
+CATEGORY_27_REGEX_PATTERNS = {
+    "Symptoms": [
+        r"\bsymptom(s|atic)?\b", r"\bpain\b", r"\bbleed(ing)?\b", r"\bpostmenopausal bleeding\b",
+        r"\bdischarge\b", r"\bdistension\b", r"\bbloating\b", r"\bascites\b", r"\bmass(es)?\b",
+        r"\bfatigue\b", r"\bitching\b", r"\bpruritus\b", r"\bcachexia\b", r"\bdysuria\b",
+        r"\bhematuria\b", r"\bdyspareunia\b", r"\bweight loss\b", r"\bconstipation\b"
+    ],
+    "Prevention": [
+        r"\bprevent(ion|ing|ive)?\b", r"\bprophylax(is|ic)\b", r"\bvaccin(e|ation|ated)?\b",
+        r"\bgardasil\b", r"\bcervarix\b", r"\brisk reduction\b", r"\bsalpingo-oophorectomy\b",
+        r"\bbso\b", r"\bchemoprevention\b", r"\blifestyle\b", r"\bdietary\b", r"\bcessation\b"
+    ],
+    "Diagnosis": [
+        r"\bdiagnos(is|tic|ed|ing|e)?\b", r"\bworkup\b", r"\bdifferential\b", r"\bconfirmation\b",
+        r"\bpresent(ing|ation|s)?\b", r"\bphysical exam(ination)?\b", r"\bbimanual\b",
+        r"\bspeculum\b", r"\bcolposcop(y|ic)\b", r"\bevaluation\b", r"\binitial workup\b"
+    ],
+    "Staging": [
+        r"\bstage(s|d|ing)?\b", r"\bfigo\b", r"\btnm\b", r"\bajcc\b", r"\bdepth of invasion\b",
+        r"\bstromal invasion\b", r"\blymph node (metastasis|involvement)\b", r"\bstage i\b",
+        r"\bstage ii\b", r"\bstage iii\b", r"\bstage iv\b", r"\bmicroinvasion\b", r"\bextent\b"
+    ],
+    "Treatment": [
+        r"\btreat(ment|ing|ed)?\b", r"\btherap(y|ies|eutic)\b", r"\bprotocol\b", r"\bmodality\b",
+        r"\bchemoradiation\b", r"\bccrt\b", r"\bradiotherapy\b", r"\bradiation\b", r"\bebrt\b",
+        r"\bbrachytherapy\b", r"\bcurative\b", r"\bpalliative\b", r"\bconsolidation\b"
+    ],
+    "Medications": [
+        r"\bmedicat(ion|ions)?\b", r"\bdrug(s)?\b", r"\bdos(e|es|ing|age)?\b", r"\bregimen(s)?\b",
+        r"\bcisplatin\b", r"\bcarboplatin\b", r"\bpaclitaxel\b", r"\bniraparib\b", r"\bolaparib\b",
+        r"\bpembrolizumab\b", r"\blenvatinib\b", r"\bdostarlimab\b", r"\btisotumab\b",
+        r"\bmirvetuximab\b", r"\bmg/m2\b", r"\bauc\b", r"\bmethotrexate\b", r"\bema-co\b"
+    ],
+    "Management": [
+        r"\bmanage(ment|ing|d)?\b", r"\btoxicity management\b", r"\bdose adjustment\b",
+        r"\bdose reduction\b", r"\bmonitoring\b", r"\bsurveillance\b", r"\bfollow-up\b",
+        r"\bneutropenia management\b", r"\bg-csf\b", r"\bantiemetic\b", r"\bsupportive care\b"
+    ],
+    "Genetics": [
+        r"\bgenetic(s|al)?\b", r"\bhereditary\b", r"\bgermline\b", r"\bsomatic\b", r"\bbrca(1|2)?\b",
+        r"\blynch\b", r"\bhnpcc\b", r"\bmismatch repair\b", r"\bmmr\b", r"\bmlh1\b", r"\bmsh2\b",
+        r"\bmsh6\b", r"\bpms2\b", r"\bpole\b", r"\bpedigree\b", r"\bcounseling\b"
+    ],
+    "Recovery": [
+        r"\brecover(y|ing)?\b", r"\bpost-op(erative)?\b", r"\brehabilitation\b", r"\bwound healing\b",
+        r"\bconvalescence\b", r"\bfunctional recovery\b", r"\bsurvivorship\b", r"\breconstruction\b"
+    ],
+    "Support": [
+        r"\bsupport(ive|ing)?\b", r"\bpsychological\b", r"\bcounseling\b", r"\bpalliative\b",
+        r"\bhospice\b", r"\bmental health\b", r"\bdistress\b", r"\bcaregiver\b", r"\bquality of life\b",
+        r"\bqol\b", r"\bgrief\b", r"\bbereavement\b", r"\bemotional\b"
+    ],
+    "Epidemiology": [
+        r"\bepidemiolog(y|ic|ical)?\b", r"\binciden(ce|t)?\b", r"\bprevalen(ce|t)?\b", r"\bmortality\b",
+        r"\bage distribution\b", r"\bgeographic\b", r"\bglobal burden\b", r"\bracial disparity\b",
+        r"\bdemographics\b", r"\btrends\b"
+    ],
+    "Pathology": [
+        r"\bpatholog(y|ic|ical)?\b", r"\bspecimen\b", r"\bgross\b", r"\bmicroscopic\b",
+        r"\bmargin status\b", r"\bsurgical margin\b", r"\bdifferentiat(ion|ed)?\b", r"\bgrade [123]\b",
+        r"\blypmphovascular\b", r"\blvsi\b", r"\bnecrosis\b"
+    ],
+    "Classification": [
+        r"\bclassif(ication|y|ied)?\b", r"\bsubtype(s)?\b", r"\bmolecular subtype(s)?\b",
+        r"\bfigo 2023\b", r"\bcopy-number high\b", r"\bcopy-number low\b", r"\bmsi-h\b",
+        r"\bdmmr\b", r"\bpmmr\b", r"\bserous vs endometrioid\b"
+    ],
+    "Prognosis": [
+        r"\bprognos(is|tic)?\b", r"\bpredictor(s)?\b", r"\bfavorable\b", r"\bpoor prognosis\b",
+        r"\badverse outcome\b", r"\brisk stratification\b", r"\brecurrence risk\b",
+        r"\bprogression-free\b", r"\bpfs\b", r"\bdisease-free\b", r"\bdfs\b"
+    ],
+    "Risk Factors": [
+        r"\brisk factor(s)?\b", r"\betiolog(y|ic)?\b", r"\bcause(s|d)?\b", r"\bpredisposition\b",
+        r"\bnulliparity\b", r"\bobesity\b", r"\bbmi\b", r"\bestrogen\b", r"\bhrt\b", r"\btamoxifen\b",
+        r"\bhpv infection\b", r"\bsmoking\b", r"\bimmunosuppression\b"
+    ],
+    "Histology": [
+        r"\bhistolog(y|ic|ical)?\b", r"\bserous carcinoma\b", r"\bhigh-grade serous\b",
+        r"\blow-grade serous\b", r"\bendometrioid\b", r"\bclear cell\b", r"\bmucinous\b",
+        r"\bsquamous cell carcinoma\b", r"\bcarcinosarcoma\b", r"\bleiomyosarcoma\b"
+    ],
+    "Screening": [
+        r"\bscreen(ing|ed)?\b", r"\bpap smear\b", r"\bcytology\b", r"\bhigh-risk hpv\b",
+        r"\bhr-hpv\b", r"\bcotesting\b", r"\bscreening interval\b", r"\basccp\b",
+        r"\bvia\b", r"\bvisual inspection\b"
+    ],
+    "Biomarkers": [
+        r"\bbiomarker(s)?\b", r"\bmarker(s)?\b", r"\bca-?125\b", r"\bhe4\b", r"\broma score\b",
+        r"\bpd-l1\b", r"\bcps score\b", r"\bher2\b", r"\bp53\b", r"\btp53\b", r"\bfolate receptor\b",
+        r"\bfr-alpha\b", r"\bmsi\b", r"\bki-67\b", r"\bestrogen receptor\b", r"\ber/pr\b"
+    ],
+    "Surgical Findings": [
+        r"\bsurgical findings?\b", r"\bsurgical\b", r"\bintraoperative\b", r"\blaparoscop(y|ic)\b", r"\blaparotomy\b",
+        r"\bperitoneal carcinomatosis\b", r"\bomental cake\b", r"\bdiaphragmatic implants\b",
+        r"\bascites volume\b", r"\br0 resection\b", r"\boptimal debulking\b", r"\bdebulking\b",
+        r"\bcytoreduct(ion|ive)\b", r"\bresidual disease\b", r"\bmargins?\b"
+    ],
+    "Clinical Trials": [
+        r"\bclinical trial(s)?\b", r"\btrial(s)?\b", r"\bphase [123iii]+\b", r"\bkeynote\b",
+        r"\bsolo-?1\b", r"\bprima\b", r"\bpaola-?1\b", r"\bstudy 309\b", r"\brct\b",
+        r"\brandomized\b", r"\bexperimental arm\b"
+    ],
+    "Recurrence": [
+        r"\brecurren(ce|t)?\b", r"\brelapse(d)?\b", r"\bplatinum-sensitive\b", r"\bplatinum-resistant\b",
+        r"\brefractory\b", r"\bsecond-line\b", r"\bsalvage\b", r"\bsecondary cytoreduction\b",
+        r"\bbiochemical recurrence\b"
+    ],
+    "Survival Statistics": [
+        r"\bsurvival statistic(s)?\b", r"\b5-year survival\b", r"\b10-year survival\b",
+        r"\bmedian survival\b", r"\bmortality rate\b", r"\bhazard ratio\b", r"\bhr\b",
+        r"\boverall survival\b", r"\bos rate\b", r"\blife expectancy\b"
+    ],
+    "Imaging Findings": [
+        r"\bimaging\b", r"\bmri\b", r"\bct scan\b", r"\bcomputed tomography\b", r"\bpet-ct\b",
+        r"\b18f-fdg\b", r"\bultrasound\b", r"\btransvaginal\b", r"\btvus\b", r"\bradiologic\b",
+        r"\bhypermetabolic\b", r"\bhydronephrosis\b"
+    ],
+    "Molecular Mechanisms": [
+        r"\bmolecular mechanism(s)?\b", r"\bpathogenesis\b", r"\bhomologous recombination deficiency\b",
+        r"\bhrd\b", r"\bparp trapping\b", r"\bsynthetic lethality\b", r"\bangiogenesis\b",
+        r"\bvegf\b", r"\bdna damage repair\b", r"\bcheckpoint inhibition\b"
+    ],
+    "Anatomy": [
+        r"\banatom(y|ic|ical)?\b", r"\buterus\b", r"\bcervix\b", r"\bendocervix\b", r"\bectocervix\b",
+        r"\bovary\b", r"\bovaries\b", r"\bfallopian tube(s)?\b", r"\bvagina\b", r"\bvulva\b",
+        r"\bperitoneum\b", r"\bomenta\b", r"\bpelvic sidewall\b", r"\bparametrium\b", r"\blymphatics\b"
+    ],
+    "Side Effects": [
+        r"\bside effect(s)?\b", r"\badverse event(s)?\b", r"\btoxicit(y|ies)\b", r"\bneuropathy\b",
+        r"\balopecia\b", r"\bhair loss\b", r"\bneutropenia\b", r"\bthrombocytopenia\b",
+        r"\banemia\b", r"\bnausea\b", r"\bvomiting\b", r"\bnephrotoxicity\b", r"\benteritis\b"
+    ],
+    "General": [
+        r"\bgeneral\b", r"\boverview\b", r"\bdefinition\b", r"\bguideline\b", r"\bwhat is\b",
+        r"\bintroduct(ion|ory)\b", r"\bbasics\b"
+    ]
+}
+
 BOILERPLATE_PATTERNS = [
     r"^what (is|are|was|were|do|does|can|could|should|would) the\b",
     r"^what (is|are|was|were|do|does|can|could|should|would)\b",
@@ -223,6 +371,7 @@ class LAQAOutput:
     needs_clarification: bool
     clarification_reason: Optional[str] = None
     confidence: float = 1.0
+    taxonomy_category: str = "General"
 
     def to_dict(self) -> Dict[str, Any]:
         d = asdict(self)
@@ -298,6 +447,40 @@ class LanguageAwareQueryAnalyzer:
                     return cat
 
         return "general"
+
+    def classify_taxonomy_27(self, query: str) -> str:
+        """
+        Classifies query into the 27-category oncology taxonomy:
+        Symptoms, Prevention, Diagnosis, Staging, Treatment, Medications, Management,
+        Genetics, Recovery, Support, Epidemiology, Pathology, Classification, Prognosis,
+        Risk Factors, Histology, Screening, Biomarkers, Surgical Findings, Clinical Trials,
+        Recurrence, Survival Statistics, Imaging Findings, Molecular Mechanisms,
+        Anatomy, Side Effects, General.
+        """
+        q_lower = query.lower()
+        scores: Dict[str, int] = {cat: 0 for cat in CATEGORY_27_REGEX_PATTERNS}
+
+        for cat, patterns in CATEGORY_27_REGEX_PATTERNS.items():
+            for pat in patterns:
+                if re.search(pat, q_lower):
+                    scores[cat] += 2
+
+        priority_27 = [
+            "Medications", "Biomarkers", "Surgical Findings", "Imaging Findings",
+            "Clinical Trials", "Molecular Mechanisms", "Histology", "Staging",
+            "Classification", "Recurrence", "Genetics", "Side Effects",
+            "Survival Statistics", "Screening", "Symptoms", "Prevention",
+            "Pathology", "Recovery", "Support", "Management", "Risk Factors",
+            "Epidemiology", "Prognosis", "Diagnosis", "Treatment", "Anatomy", "General"
+        ]
+
+        max_score = max(scores.values())
+        if max_score > 0:
+            for cat in priority_27:
+                if scores[cat] == max_score:
+                    return cat
+
+        return "General"
 
     def extract_entities(self, query: str) -> Dict[str, List[str]]:
         entities: Dict[str, List[str]] = {
@@ -408,6 +591,7 @@ class LanguageAwareQueryAnalyzer:
 
         cancer_type = self.extract_cancer_type(clean_q)
         category = self.classify_category(clean_q)
+        taxonomy_27 = self.classify_taxonomy_27(clean_q)
         entities = self.extract_entities(clean_q)
         normalized_q = self.normalize_query(clean_q)
         metadata_filters = self.build_metadata_filters(cancer_type, category)
@@ -424,7 +608,13 @@ class LanguageAwareQueryAnalyzer:
             extracted_entities=entities,
             metadata_filters=metadata_filters,
             needs_clarification=False,
-            confidence=confidence
+            confidence=confidence,
+            taxonomy_category=taxonomy_27
         )
 
 laqa = LanguageAwareQueryAnalyzer()
+
+def classify_taxonomy_27(query: str) -> str:
+    """Module-level convenience wrapper for 27-category oncology taxonomy classification."""
+    return laqa.classify_taxonomy_27(query)
+

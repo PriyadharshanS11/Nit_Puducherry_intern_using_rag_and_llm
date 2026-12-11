@@ -3,12 +3,12 @@
   "category_classification_accuracy_pct": 60.0,
   "citation_grounding_compliance_pct": 100.0,
   "evidence_sufficiency_rate_pct": 53.3,
-  "average_top_similarity_pct": 38.6,
+  "average_top_similarity_pct": 39.3,
   "latency_breakdown_ms": {
-    "laqa_analyzer_avg": 3.84,
-    "chromadb_retrieval_avg": 655.87,
-    "response_generation_avg": 0.07,
-    "end_to_end_pipeline_avg": 659.79
+    "laqa_analyzer_avg": 7.37,
+    "chromadb_retrieval_avg": 1536.41,
+    "response_generation_avg": 0.08,
+    "end_to_end_pipeline_avg": 1543.87
   },
   "records": [
     {
@@ -25,13 +25,14 @@
       "has_valid_citations": true,
       "citations": [
         "24_SGO_ACOG_Clinical_Guideline_Vulvar_Malignancies.pdf (Page 2)",
-        "25_FIGO_2021_Vulvar_Cancer_Staging_Classification.pdf (Page 2)"
+        "24_SGO_ACOG_Clinical_Guideline_Vulvar_Malignancies.pdf (Page 4)",
+        "24_SGO_ACOG_Clinical_Guideline_Vulvar_Malignancies.pdf (Page 5)"
       ],
       "is_sufficient": false,
-      "laqa_latency_ms": 28.7,
-      "retrieval_latency_ms": 1012.11,
-      "generation_latency_ms": 0.06,
-      "total_latency_ms": 1040.88
+      "laqa_latency_ms": 72.96,
+      "retrieval_latency_ms": 7406.27,
+      "generation_latency_ms": 0.12,
+      "total_latency_ms": 7479.36
     },
     {
       "query_id": "Q002",
@@ -43,18 +44,18 @@
       "applied_filter": {},
       "fallback_used": true,
       "chunks_retrieved": 3,
-      "top_similarity": 0.3798,
+      "top_similarity": 0.4254,
       "has_valid_citations": true,
       "citations": [
-        "04_SGO_Clinical_Practice_Statement_Advanced_Cervical_Carcinoma.pdf (Page 1)",
-        "04_SGO_Clinical_Practice_Statement_Advanced_Cervical_Carcinoma.pdf (Page 2)",
-        "04_SGO_Clinical_Practice_Statement_Advanced_Cervical_Carcinoma.pdf (Page 4)"
+        "24_SGO_ACOG_Clinical_Guideline_Vulvar_Malignancies.pdf (Page 1)",
+        "24_SGO_ACOG_Clinical_Guideline_Vulvar_Malignancies.pdf (Page 3)",
+        "24_SGO_ACOG_Clinical_Guideline_Vulvar_Malignancies.pdf (Page 5)"
       ],
-      "is_sufficient": false,
-      "laqa_latency_ms": 2.84,
-      "retrieval_latency_ms": 796.14,
-      "generation_latency_ms": 0.06,
-      "total_latency_ms": 799.05
+      "is_sufficient": true,
+      "laqa_latency_ms": 5.35,
+      "retrieval_latency_ms": 6829.27,
+      "generation_latency_ms": 0.26,
+      "total_latency_ms": 6834.89
     },
     {
       "query_id": "Q003",
@@ -66,18 +67,18 @@
       "applied_filter": {},
       "fallback_used": true,
       "chunks_retrieved": 3,
-      "top_similarity": 0.4982,
+      "top_similarity": 0.4945,
       "has_valid_citations": true,
       "citations": [
-        "26_NCCN_Vulvar_Cancer_Systemic_Radiation_Algorithms.pdf (Page 2)",
-        "26_NCCN_Vulvar_Cancer_Systemic_Radiation_Algorithms.pdf (Page 4)",
-        "26_NCCN_Vulvar_Cancer_Systemic_Radiation_Algorithms.pdf (Page 6)"
+        "26_NCCN_Vulvar_Cancer_Systemic_Radiation_Algorithms.pdf (Page 1)",
+        "26_NCCN_Vulvar_Cancer_Systemic_Radiation_Algorithms.pdf (Page 3)",
+        "26_NCCN_Vulvar_Cancer_Systemic_Radiation_Algorithms.pdf (Page 5)"
       ],
       "is_sufficient": true,
-      "laqa_latency_ms": 2.36,
-      "retrieval_latency_ms": 645.87,
-      "generation_latency_ms": 0.08,
-      "total_latency_ms": 648.31
+      "laqa_latency_ms": 7.92,
+      "retrieval_latency_ms": 2706.22,
+      "generation_latency_ms": 0.11,
+      "total_latency_ms": 2714.26
     },
     {
       "query_id": "Q004",
@@ -93,14 +94,14 @@
       "has_valid_citations": true,
       "citations": [
         "28_CDC_Inside_Knowledge_Vulvar_Cancer_Clinical_Factsheet.pdf (Page 2)",
-        "28_CDC_Inside_Knowledge_Vulvar_Cancer_Clinical_Factsheet.pdf (Page 9)",
-        "28_CDC_Inside_Knowledge_Vulvar_Cancer_Clinical_Factsheet.pdf (Page 11)"
+        "28_CDC_Inside_Knowledge_Vulvar_Cancer_Clinical_Factsheet.pdf (Page 3)",
+        "28_CDC_Inside_Knowledge_Vulvar_Cancer_Clinical_Factsheet.pdf (Page 5)"
       ],
       "is_sufficient": false,
-      "laqa_latency_ms": 1.83,
-      "retrieval_latency_ms": 684.56,
-      "generation_latency_ms": 0.04,
-      "total_latency_ms": 686.44
+      "laqa_latency_ms": 1.64,
+      "retrieval_latency_ms": 628.09,
+      "generation_latency_ms": 0.06,
+      "total_latency_ms": 629.8
     },
     {
       "query_id": "Q005",
@@ -112,18 +113,18 @@
       "applied_filter": {},
       "fallback_used": true,
       "chunks_retrieved": 3,
-      "top_similarity": 0.2261,
+      "top_similarity": 0.2787,
       "has_valid_citations": true,
       "citations": [
-        "28_CDC_Inside_Knowledge_Vulvar_Cancer_Clinical_Factsheet.pdf (Page 1)",
-        "28_CDC_Inside_Knowledge_Vulvar_Cancer_Clinical_Factsheet.pdf (Page 8)",
-        "28_CDC_Inside_Knowledge_Vulvar_Cancer_Clinical_Factsheet.pdf (Page 10)"
+        "34_ACOG_Practice_Bulletin_Gestational_Trophoblastic_Disease.pdf (Page 1)",
+        "34_ACOG_Practice_Bulletin_Gestational_Trophoblastic_Disease.pdf (Page 10)",
+        "38_StatPearls_NCBI_Choriocarcinoma_Placental_Site_Trophoblastic_Tumors.pdf (Page 1)"
       ],
       "is_sufficient": false,
-      "laqa_latency_ms": 1.39,
-      "retrieval_latency_ms": 670.41,
-      "generation_latency_ms": 0.05,
-      "total_latency_ms": 671.85
+      "laqa_latency_ms": 2.39,
+      "retrieval_latency_ms": 613.94,
+      "generation_latency_ms": 0.06,
+      "total_latency_ms": 616.39
     },
     {
       "query_id": "Q006",
@@ -135,18 +136,18 @@
       "applied_filter": {},
       "fallback_used": true,
       "chunks_retrieved": 3,
-      "top_similarity": 0.4109,
+      "top_similarity": 0.406,
       "has_valid_citations": true,
       "citations": [
-        "24_SGO_ACOG_Clinical_Guideline_Vulvar_Malignancies.pdf (Page 2)",
-        "24_SGO_ACOG_Clinical_Guideline_Vulvar_Malignancies.pdf (Page 4)",
-        "24_SGO_ACOG_Clinical_Guideline_Vulvar_Malignancies.pdf (Page 5)"
+        "02_NCCN_Cervical_Cancer_Clinical_Practice_Algorithms.pdf (Page 1)",
+        "02_NCCN_Cervical_Cancer_Clinical_Practice_Algorithms.pdf (Page 3)",
+        "02_NCCN_Cervical_Cancer_Clinical_Practice_Algorithms.pdf (Page 5)"
       ],
       "is_sufficient": true,
-      "laqa_latency_ms": 1.98,
-      "retrieval_latency_ms": 674.44,
-      "generation_latency_ms": 0.09,
-      "total_latency_ms": 676.51
+      "laqa_latency_ms": 3.47,
+      "retrieval_latency_ms": 594.53,
+      "generation_latency_ms": 0.11,
+      "total_latency_ms": 598.12
     },
     {
       "query_id": "Q008",
@@ -166,10 +167,10 @@
         "06_CDC_Inside_Knowledge_Cervical_Cancer_Patient_Education.pdf (Page 5)"
       ],
       "is_sufficient": false,
-      "laqa_latency_ms": 2.66,
-      "retrieval_latency_ms": 722.67,
-      "generation_latency_ms": 0.03,
-      "total_latency_ms": 725.36
+      "laqa_latency_ms": 2.08,
+      "retrieval_latency_ms": 588.76,
+      "generation_latency_ms": 0.04,
+      "total_latency_ms": 590.89
     },
     {
       "query_id": "Q010",
@@ -189,10 +190,10 @@
         "06_CDC_Inside_Knowledge_Cervical_Cancer_Patient_Education.pdf (Page 6)"
       ],
       "is_sufficient": true,
-      "laqa_latency_ms": 0.86,
-      "retrieval_latency_ms": 663.94,
-      "generation_latency_ms": 0.06,
-      "total_latency_ms": 664.86
+      "laqa_latency_ms": 1.59,
+      "retrieval_latency_ms": 591.82,
+      "generation_latency_ms": 0.05,
+      "total_latency_ms": 593.47
     },
     {
       "query_id": "Q013",
@@ -212,10 +213,10 @@
         "02_NCCN_Cervical_Cancer_Clinical_Practice_Algorithms.pdf (Page 5)"
       ],
       "is_sufficient": false,
-      "laqa_latency_ms": 1.38,
-      "retrieval_latency_ms": 758.38,
+      "laqa_latency_ms": 1.75,
+      "retrieval_latency_ms": 555.85,
       "generation_latency_ms": 0.03,
-      "total_latency_ms": 759.79
+      "total_latency_ms": 557.63
     },
     {
       "query_id": "Q015",
@@ -235,10 +236,10 @@
         "04_SGO_Clinical_Practice_Statement_Advanced_Cervical_Carcinoma.pdf (Page 5)"
       ],
       "is_sufficient": false,
-      "laqa_latency_ms": 1.77,
-      "retrieval_latency_ms": 681.12,
-      "generation_latency_ms": 0.04,
-      "total_latency_ms": 682.94
+      "laqa_latency_ms": 1.5,
+      "retrieval_latency_ms": 577.77,
+      "generation_latency_ms": 0.05,
+      "total_latency_ms": 579.32
     },
     {
       "query_id": "Q017",
@@ -250,18 +251,18 @@
       "applied_filter": {},
       "fallback_used": true,
       "chunks_retrieved": 3,
-      "top_similarity": 0.4393,
+      "top_similarity": 0.3951,
       "has_valid_citations": true,
       "citations": [
-        "39_CancerNet_Patient_Guide_Hydatidiform_Mole_Choriocarcinoma.pdf (Page 5)",
-        "39_CancerNet_Patient_Guide_Hydatidiform_Mole_Choriocarcinoma.pdf (Page 3)",
-        "39_CancerNet_Patient_Guide_Hydatidiform_Mole_Choriocarcinoma.pdf (Page 8)"
+        "33_CancerNet_Fallopian_Tube_Cancer_Patient_Guide.pdf (Page 1)",
+        "33_CancerNet_Fallopian_Tube_Cancer_Patient_Guide.pdf (Page 3)",
+        "33_CancerNet_Fallopian_Tube_Cancer_Patient_Guide.pdf (Page 4)"
       ],
-      "is_sufficient": true,
-      "laqa_latency_ms": 2.95,
-      "retrieval_latency_ms": 765.58,
-      "generation_latency_ms": 0.1,
-      "total_latency_ms": 768.63
+      "is_sufficient": false,
+      "laqa_latency_ms": 2.37,
+      "retrieval_latency_ms": 581.78,
+      "generation_latency_ms": 0.05,
+      "total_latency_ms": 584.21
     },
     {
       "query_id": "Q026",
@@ -283,10 +284,10 @@
         "04_SGO_Clinical_Practice_Statement_Advanced_Cervical_Carcinoma.pdf (Page 5)"
       ],
       "is_sufficient": true,
-      "laqa_latency_ms": 2.28,
-      "retrieval_latency_ms": 402.22,
-      "generation_latency_ms": 0.08,
-      "total_latency_ms": 404.6
+      "laqa_latency_ms": 1.24,
+      "retrieval_latency_ms": 254.73,
+      "generation_latency_ms": 0.07,
+      "total_latency_ms": 256.04
     },
     {
       "query_id": "Q029",
@@ -298,18 +299,18 @@
       "applied_filter": {},
       "fallback_used": false,
       "chunks_retrieved": 3,
-      "top_similarity": 0.4456,
+      "top_similarity": 0.4967,
       "has_valid_citations": true,
       "citations": [
-        "25_FIGO_2021_Vulvar_Cancer_Staging_Classification.pdf (Page 2)",
-        "25_FIGO_2021_Vulvar_Cancer_Staging_Classification.pdf (Page 3)",
-        "25_FIGO_2021_Vulvar_Cancer_Staging_Classification.pdf (Page 5)"
+        "11_ACOG_Committee_Opinion_Management_Adnexal_Masses.pdf (Page 1)",
+        "11_ACOG_Committee_Opinion_Management_Adnexal_Masses.pdf (Page 5)",
+        "11_ACOG_Committee_Opinion_Management_Adnexal_Masses.pdf (Page 9)"
       ],
       "is_sufficient": true,
-      "laqa_latency_ms": 2.73,
-      "retrieval_latency_ms": 329.54,
-      "generation_latency_ms": 0.18,
-      "total_latency_ms": 332.45
+      "laqa_latency_ms": 2.75,
+      "retrieval_latency_ms": 317.7,
+      "generation_latency_ms": 0.05,
+      "total_latency_ms": 320.51
     },
     {
       "query_id": "Q030",
@@ -329,10 +330,10 @@
         "18_CDC_Inside_Knowledge_Uterine_Endometrial_Cancer_Education.pdf (Page 8)"
       ],
       "is_sufficient": true,
-      "laqa_latency_ms": 2.19,
-      "retrieval_latency_ms": 671.59,
-      "generation_latency_ms": 0.07,
-      "total_latency_ms": 673.84
+      "laqa_latency_ms": 1.98,
+      "retrieval_latency_ms": 553.14,
+      "generation_latency_ms": 0.05,
+      "total_latency_ms": 555.17
     },
     {
       "query_id": "Q063",
@@ -344,17 +345,18 @@
       "applied_filter": {},
       "fallback_used": false,
       "chunks_retrieved": 3,
-      "top_similarity": 0.4549,
+      "top_similarity": 0.4563,
       "has_valid_citations": true,
       "citations": [
-        "23_CDC_CancerNet_Vaginal_Cancer_Symptoms_Patient_Guide.pdf (Page 1)",
-        "23_CDC_CancerNet_Vaginal_Cancer_Symptoms_Patient_Guide.pdf (Page 2)"
+        "06_CDC_Inside_Knowledge_Cervical_Cancer_Patient_Education.pdf (Page 1)",
+        "06_CDC_Inside_Knowledge_Cervical_Cancer_Patient_Education.pdf (Page 3)",
+        "06_CDC_Inside_Knowledge_Cervical_Cancer_Patient_Education.pdf (Page 5)"
       ],
       "is_sufficient": true,
-      "laqa_latency_ms": 1.71,
-      "retrieval_latency_ms": 359.5,
+      "laqa_latency_ms": 1.53,
+      "retrieval_latency_ms": 246.34,
       "generation_latency_ms": 0.06,
-      "total_latency_ms": 361.27
+      "total_latency_ms": 247.93
     }
   ]
 }

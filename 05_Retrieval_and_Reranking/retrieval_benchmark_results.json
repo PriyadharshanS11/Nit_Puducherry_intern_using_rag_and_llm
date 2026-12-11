@@ -11,7 +11,7 @@
     "fallback_used": false,
     "fallback_matched": true,
     "total_retrieved": 3,
-    "latency_ms": 417.8,
+    "latency_ms": 489.13,
     "top_citation": "04_SGO_Clinical_Practice_Statement_Advanced_Cervical_Carcinoma.pdf (Page 1)",
     "top_similarity": 0.7779
   },
@@ -25,7 +25,7 @@
     "fallback_used": false,
     "fallback_matched": true,
     "total_retrieved": 3,
-    "latency_ms": 246.75,
+    "latency_ms": 362.0,
     "top_citation": "01_ACOG_Practice_Bulletin_Cervical_Cancer_Screening_Management.pdf (Page 1)",
     "top_similarity": 0.6069
   },
@@ -39,7 +39,7 @@
     "fallback_used": false,
     "fallback_matched": true,
     "total_retrieved": 3,
-    "latency_ms": 213.39,
+    "latency_ms": 289.0,
     "top_citation": "25_FIGO_2021_Vulvar_Cancer_Staging_Classification.pdf (Page 2)",
     "top_similarity": 0.5761
   },
@@ -53,9 +53,9 @@
     "fallback_used": true,
     "fallback_matched": true,
     "total_retrieved": 3,
-    "latency_ms": 495.07,
-    "top_citation": "11_ACOG_Committee_Opinion_Management_Adnexal_Masses.pdf (Page 2)",
-    "top_similarity": 0.5587
+    "latency_ms": 552.98,
+    "top_citation": "26_NCCN_Vulvar_Cancer_Systemic_Radiation_Algorithms.pdf (Page 2)",
+    "top_similarity": 0.5608
   },
   {
     "test_id": "T05",
@@ -67,7 +67,7 @@
     "fallback_used": false,
     "fallback_matched": true,
     "total_retrieved": 3,
-    "latency_ms": 235.29,
+    "latency_ms": 269.51,
     "top_citation": "02_NCCN_Cervical_Cancer_Clinical_Practice_Algorithms.pdf (Page 2)",
     "top_similarity": 0.4511
   }

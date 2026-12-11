@@ -16,9 +16,12 @@ import os
 import json
 
 from laqa import LanguageAwareQueryAnalyzer, laqa
-from retrieval import ClinicalRetriever
+from retrieval import ClinicalRetriever, RetrievalResponse
 from response_generator import ClinicalResponseGenerator
 from database_inspection import inspect_database
+from src.rewriter.inference import ClinicalQueryRewriter, RewriteResult
+from src.retrieval.rrf_fusion import DualQueryRRFRetriever, RRFRetrievalResponse
+from src.fidelity.guard import FidelityResult
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PAGE CONFIG
@@ -430,6 +433,70 @@ html, body, [class*="css"] {
     padding: 8px 20px;
 }
 
+/* ---- RL Rewriter Banner & Cards ---- */
+.rl-box {
+    background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+    border: 2px solid #22C55E;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+}
+.rl-box-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #15803D;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.rl-box-query {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #0F172A;
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 10px 14px;
+    border: 1px solid #BBF7D0;
+}
+.fidelity-pill-pass {
+    display: inline-block;
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+.fidelity-pill-fail {
+    display: inline-block;
+    background: #FEF2F2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+.mode-badge-standard {
+    background: #DBEAFE;
+    color: #1E40AF;
+    border: 1px solid #93C5FD;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+.mode-badge-rl {
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
 /* ---- Hide default streamlit branding ---- */
 #MainMenu { visibility: hidden; }
 footer { visibility: hidden; }
@@ -440,12 +507,14 @@ footer { visibility: hidden; }
 # ─────────────────────────────────────────────────────────────────────────────
 # CACHE: Load RAG Engine once (not on every click)
 # ─────────────────────────────────────────────────────────────────────────────
-@st.cache_resource(show_spinner="Initializing Clinical RAG Engine...")
+@st.cache_resource(show_spinner="Initializing Clinical RAG Engine & RL Rewriter...")
 def load_rag_engine():
     _analyzer = laqa
     _retriever = ClinicalRetriever(analyzer=_analyzer)
     _generator = ClinicalResponseGenerator(retriever=_retriever)
-    return _analyzer, _retriever, _generator
+    _rl_rewriter = ClinicalQueryRewriter()
+    _rrf_retriever = DualQueryRRFRetriever(base_retriever=_retriever)
+    return _analyzer, _retriever, _generator, _rl_rewriter, _rrf_retriever
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -540,6 +609,22 @@ with st.sidebar:
         st.error(f"Database Error: {e}")
 
     st.markdown("---")
+    st.markdown("#### 🧠 Retrieval Architecture Selector")
+    retrieval_mode = st.radio(
+        "Choose Query Engine:",
+        [
+            "⚡ Standard Retrieval (LAQA Rule Analyzer)",
+            "🔬 RL Query Rewriter (RRR + PPO + RRF)"
+        ],
+        index=0,
+        help="Switch between standard rule-based LAQA analysis and the Reinforcement Learning-trained query rewriter with Reciprocal Rank Fusion."
+    )
+    if "RL" in retrieval_mode:
+        st.caption("✨ **Active Mechanism:** Flan-T5 seq2seq rewriter + Medical Fidelity Guard + Reciprocal Rank Fusion.")
+    else:
+        st.caption("⚡ **Active Mechanism:** Deterministic rule-based extraction, ontology normalization, and metadata partition search.")
+
+    st.markdown("---")
     st.markdown("#### ⚙️ Search Configuration")
     top_k = st.slider(
         "Evidence Chunks to Retrieve (k)",
@@ -566,7 +651,7 @@ with st.sidebar:
 # LOAD RAG ENGINE
 # ─────────────────────────────────────────────────────────────────────────────
 try:
-    analyzer, retriever, generator = load_rag_engine()
+    analyzer, retriever, generator, rl_rewriter, rrf_retriever = load_rag_engine()
 except Exception as e:
     st.error(f"**RAG Engine Initialization Error:** {e}")
     st.stop()
@@ -581,6 +666,9 @@ SAMPLE_QUERIES = [
     "── Select a benchmark question to test ──",
     "What is the first-line chemotherapy regimen for advanced epithelial ovarian cancer?",
     "What is the recommended concurrent chemoradiotherapy protocol for cervical cancer?",
+    "meri relative ko cervical stage 2b hai konsi chemo lagegi?",
+    "I am so stressed and crying, what is the chemotherapy protocol for ovarian cancer?",
+    "what is the standard first-line cancer drip medication schedule for figo stage iiic ovary cancer?",
     "What are the diagnostic criteria and chemotherapy for high-risk gestational trophoblastic neoplasia?",
     "What are the clinical staging criteria and surgical options for endometrial cancer?",
     "What are the FIGO staging criteria for vulvar cancer and when is sentinel lymph node biopsy indicated?",
@@ -632,33 +720,71 @@ if run_btn:
     if not user_query or not user_query.strip():
         st.warning("⚠️ Please enter a clinical question to analyze.")
     else:
-        # Run pipeline with timing
-        progress = st.progress(0, text="⚡ Running LAQA query analysis...")
+        is_rl_mode = "RL" in retrieval_mode
         t_start = time.perf_counter()
 
-        t0 = time.perf_counter()
-        laqa_res = analyzer.analyze(user_query.strip())
-        t_laqa = (time.perf_counter() - t0) * 1000
-        progress.progress(30, text="🔍 Searching ChromaDB vector database...")
+        if is_rl_mode:
+            # ── RL REWRITER + RRF PIPELINE ─────────────────────────────────
+            progress = st.progress(0, text="🧠 Reformulating query with RL Rewriter (Flan-T5)...")
+            t0 = time.perf_counter()
+            rl_res = rl_rewriter.rewrite(user_query.strip())
+            t_analysis = (time.perf_counter() - t0) * 1000
 
-        t1 = time.perf_counter()
-        ret_res = retriever.retrieve(laqa_res, top_k=top_k)
-        t_ret = (time.perf_counter() - t1) * 1000
-        progress.progress(80, text="✍️ Synthesizing grounded clinical answer...")
+            progress.progress(40, text="🔍 Executing Dual-Query Retrieval & Reciprocal Rank Fusion (RRF)...")
+            t1 = time.perf_counter()
+            rrf_res = rrf_retriever.retrieve_fused(user_query.strip(), rl_res.effective_query, top_k=top_k)
+            t_ret = (time.perf_counter() - t1) * 1000
 
-        t2 = time.perf_counter()
-        ans_res = generator.answer(ret_res, top_k=top_k)
-        t_gen = (time.perf_counter() - t2) * 1000
+            progress.progress(80, text="✍️ Synthesizing grounded clinical answer...")
+            t2 = time.perf_counter()
+            laqa_res = analyzer.analyze(rl_res.effective_query)
+            ret_res = RetrievalResponse(
+                original_query=user_query.strip(),
+                normalized_query=rl_res.effective_query,
+                language="en / code-mixed" if "_" in str(rl_res.original_query) or " " in str(rl_res.original_query) else laqa_res.language,
+                cancer_type=laqa_res.cancer_type,
+                question_category=laqa_res.question_category,
+                applied_filter={},
+                fallback_used=rrf_res.fallback_used,
+                fallback_reason=rrf_res.fallback_reason,
+                total_retrieved=len(rrf_res.chunks),
+                chunks=rrf_res.chunks,
+                latency_ms=round(t_ret, 2)
+            )
+            ans_res = generator.answer(ret_res, top_k=top_k)
+            t_gen = (time.perf_counter() - t2) * 1000
 
-        total_ms = (time.perf_counter() - t_start) * 1000
-        progress.progress(100, text="✅ Complete!")
-        time.sleep(0.3)
-        progress.empty()
+            total_ms = (time.perf_counter() - t_start) * 1000
+            progress.progress(100, text="✅ Complete!")
+            time.sleep(0.2)
+            progress.empty()
 
-        # Early exit if LAQA needs clarification
-        if laqa_res.needs_clarification:
-            st.warning(f"⚠️ **Query Requires Clarification:** {laqa_res.clarification_reason}")
-            st.stop()
+        else:
+            # ── STANDARD LAQA PIPELINE ─────────────────────────────────────
+            progress = st.progress(0, text="⚡ Running LAQA query analysis...")
+            t0 = time.perf_counter()
+            laqa_res = analyzer.analyze(user_query.strip())
+            t_analysis = (time.perf_counter() - t0) * 1000
+            progress.progress(30, text="🔍 Searching ChromaDB vector database...")
+
+            t1 = time.perf_counter()
+            ret_res = retriever.retrieve(laqa_res, top_k=top_k)
+            t_ret = (time.perf_counter() - t1) * 1000
+            progress.progress(80, text="✍️ Synthesizing grounded clinical answer...")
+
+            t2 = time.perf_counter()
+            ans_res = generator.answer(ret_res, top_k=top_k)
+            t_gen = (time.perf_counter() - t2) * 1000
+
+            total_ms = (time.perf_counter() - t_start) * 1000
+            progress.progress(100, text="✅ Complete!")
+            time.sleep(0.2)
+            progress.empty()
+
+            # Early exit if LAQA needs clarification in standard mode
+            if laqa_res.needs_clarification:
+                st.warning(f"⚠️ **Query Requires Clarification:** {laqa_res.clarification_reason}")
+                st.stop()
 
         # ── Gather clinical entities from chunks ───────────────────────────
         chunks = ret_res.chunks
@@ -693,12 +819,17 @@ if run_btn:
         is_sufficient = ans_res.is_sufficient
         top_sim = chunks[0].similarity_score if chunks else 0.0
 
-
         # ── ANSWER HERO BANNER ─────────────────────────────────────────────
         sim_color = "#10B981" if top_sim >= 0.60 else "#F59E0B" if top_sim >= 0.40 else "#EF4444"
+        mode_badge = (
+            '<span class="mode-badge-rl">🔬 RL Query Rewriter (RRR + RRF)</span>'
+            if is_rl_mode else
+            '<span class="mode-badge-standard">⚡ Standard LAQA Retrieval</span>'
+        )
+
         st.markdown(f"""
         <div class="answer-hero">
-            <div class="answer-hero-label">Clinical Information Result</div>
+            <div class="answer-hero-label">Clinical Information Result &nbsp;·&nbsp; {mode_badge}</div>
             <div class="answer-hero-cancer">{target_cancer}</div>
             <div class="answer-hero-meta">
                 Question Intent: <b>{ans_res.question_category.title()}</b> &nbsp;·&nbsp;
@@ -713,28 +844,33 @@ if run_btn:
         if ret_res.fallback_used:
             st.markdown(f"""
             <div class="fallback-notice">
-                ⚠️ <b>Note:</b> This cancer type is outside the primary indexed domain.
+                ⚠️ <b>Note:</b> {ret_res.fallback_reason or 'Domain fallback active.'}
                 The system performed a broad semantic search across all 11,039 gynecology guideline chunks.
-                Results may be from related oncology protocols.
             </div>
             """, unsafe_allow_html=True)
 
-
         # ═══════════════════════════════════════════════════════════════════
-        # TABS
+        # TABS RENDERING
         # ═══════════════════════════════════════════════════════════════════
-        tab1, tab2, tab3 = st.tabs([
-            "💡  Clinical Answer",
-            "🧠  LAQA Intelligence Report",
-            "📚  Evidence & Citations"
-        ])
+        if is_rl_mode:
+            tab1, tab2, tab3, tab4 = st.tabs([
+                "💡  Clinical Answer",
+                "🔬  RL Rewriter & Fidelity Diagnostics",
+                "🔀  RRF Rank Fusion Breakdown",
+                "📚  Evidence & Citations"
+            ])
+        else:
+            tab1, tab2, tab4 = st.tabs([
+                "💡  Clinical Answer",
+                "🧠  LAQA Intelligence Report",
+                "📚  Evidence & Citations"
+            ])
+            tab3 = None
 
         # ──────────────────────────────────────────────────────────────────
         # TAB 1: CLINICAL ANSWER
         # ──────────────────────────────────────────────────────────────────
         with tab1:
-
-            # Insufficient evidence block
             if not is_sufficient:
                 st.markdown(f"""
                 <div class="insufficient-box">
@@ -745,9 +881,8 @@ if run_btn:
                 </div>
                 """, unsafe_allow_html=True)
 
-            # ── Medication / Treatment Cards ───────────────────────────────
+            # Medication / Treatment Cards
             st.markdown('<div class="section-header">💊 Recommended Treatment & Pharmacotherapy</div>', unsafe_allow_html=True)
-
             if drugs_found:
                 for d in drugs_found:
                     st.markdown(f"""
@@ -765,9 +900,8 @@ if run_btn:
             else:
                 st.info("ℹ️ No specific systemic pharmacotherapy mentioned in retrieved evidence for this query.")
 
-            # ── Two-column layout: Procedures + Clinical Context ───────────
+            # Procedures + Clinical Context
             left_col, right_col = st.columns([1.1, 1])
-
             with left_col:
                 if procedures_found:
                     st.markdown('<div class="section-header">🩺 Surgical & Clinical Procedures</div>', unsafe_allow_html=True)
@@ -776,7 +910,6 @@ if run_btn:
 
             with right_col:
                 st.markdown('<div class="section-header">🎯 Clinical Context Summary</div>', unsafe_allow_html=True)
-
                 if stages_found:
                     st.markdown("**📍 Applicable Cancer Stage(s):**")
                     stage_html = "".join(f'<span class="stage-badge">{s}</span>' for s in stages_found[:3])
@@ -796,16 +929,19 @@ if run_btn:
                 st.markdown("**📊 Query Intent:**")
                 st.markdown(f'<span class="intent-badge">{ans_res.question_category.title()}</span>', unsafe_allow_html=True)
 
-            # ── Performance Panel ──────────────────────────────────────────
+            # Performance Panel
+            engine_label = "RL Flan-T5 Query Rewriter" if is_rl_mode else "LAQA Query Analysis"
+            search_label = "ChromaDB Dual Search + RRF Fusion" if is_rl_mode else "ChromaDB Vector Search + Re-Ranking"
+
             st.markdown(f"""
             <div class="perf-panel">
                 <div class="perf-title">⚡ System Performance</div>
                 <div class="perf-row">
-                    <span class="perf-name">LAQA Query Analysis</span>
-                    <span class="perf-value">{t_laqa:.2f} ms</span>
+                    <span class="perf-name">{engine_label}</span>
+                    <span class="perf-value">{t_analysis:.2f} ms</span>
                 </div>
                 <div class="perf-row">
-                    <span class="perf-name">ChromaDB Vector Search + Re-Ranking</span>
+                    <span class="perf-name">{search_label}</span>
                     <span class="perf-value">{t_ret:.1f} ms</span>
                 </div>
                 <div class="perf-row">
@@ -819,7 +955,6 @@ if run_btn:
             </div>
             """, unsafe_allow_html=True)
 
-            # ── Full Clinical Text Expander ────────────────────────────────
             with st.expander("📋 View Complete Clinical Briefing (Full Structured Report)", expanded=False):
                 st.markdown(f"""
                 <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:18px;
@@ -828,116 +963,193 @@ if run_btn:
                 </div>
                 """, unsafe_allow_html=True)
 
-            # ── Disclaimer ────────────────────────────────────────────────
             st.markdown(f"""
             <div class="disclaimer">
                 ⚠️ <b>Medical Disclaimer:</b> {ans_res.disclaimer}
             </div>
             """, unsafe_allow_html=True)
 
-
         # ──────────────────────────────────────────────────────────────────
-        # TAB 2: LAQA INTELLIGENCE REPORT
+        # TAB 2: RL REWRITER / LAQA REPORT
         # ──────────────────────────────────────────────────────────────────
-        with tab2:
-            st.markdown('<div class="section-header">🧠 How LAQA Analyzed Your Question</div>', unsafe_allow_html=True)
-            st.caption("LAQA (Language-Aware Query Analyzer) processes the raw question in under 2ms to structure it before database search.")
+        if is_rl_mode:
+            with tab2:
+                st.markdown('<div class="section-header">🔬 Reinforcement Learning Query Transformation & Medical Fidelity</div>', unsafe_allow_html=True)
+                st.caption("The RL Rewriter reformulates patient-style, emotional, or code-mixed questions into clinical search queries while the Medical Fidelity Guard enforces semantic preservation.")
 
-            # 4 Metric Cards
-            m1, m2, m3, m4 = st.columns(4)
-            with m1:
+                # Transformation Card
                 st.markdown(f"""
-                <div class="metric-card">
-                    <div class="metric-label">🌐 Language</div>
-                    <div class="metric-value">{laqa_res.language}</div>
-                    <div class="metric-unit">Detected Script</div>
-                </div>""", unsafe_allow_html=True)
-            with m2:
-                st.markdown(f"""
-                <div class="metric-card">
-                    <div class="metric-label">🧬 Cancer Type</div>
-                    <div class="metric-value" style="font-size:1.0rem;">{laqa_res.cancer_type or "General"}</div>
-                    <div class="metric-unit">Identified Domain</div>
-                </div>""", unsafe_allow_html=True)
-            with m3:
-                st.markdown(f"""
-                <div class="metric-card">
-                    <div class="metric-label">🎯 Question Intent</div>
-                    <div class="metric-value" style="font-size:1.1rem;">{laqa_res.question_category.title()}</div>
-                    <div class="metric-unit">Clinical Category</div>
-                </div>""", unsafe_allow_html=True)
-            with m4:
-                conf_pct = int(laqa_res.confidence * 100)
-                st.markdown(f"""
-                <div class="metric-card">
-                    <div class="metric-label">📊 LAQA Confidence</div>
-                    <div class="metric-value" style="color:#10B981;">{conf_pct}%</div>
-                    <div class="metric-unit">Analysis Score</div>
-                </div>""", unsafe_allow_html=True)
-
-            st.markdown("<br>", unsafe_allow_html=True)
-
-            # Normalized Query
-            st.markdown("**🔍 Normalized Search Query** *(boilerplate stripped)*")
-            st.info(f'"{laqa_res.normalized_query}"')
-
-            # Extracted Entities
-            st.markdown("**🧬 Clinical Entities Extracted Automatically**")
-            ent = laqa_res.extracted_entities
-            e1, e2, e3, e4 = st.columns(4)
-
-            with e1:
-                st.markdown(f"""
-                <div class="entity-box">
-                    <div class="entity-box-label">💊 Drugs</div>
-                    {render_entity_tags(ent.get("drugs",[]), "entity-tag-drug")}
-                </div>""", unsafe_allow_html=True)
-            with e2:
-                st.markdown(f"""
-                <div class="entity-box">
-                    <div class="entity-box-label">🧫 Biomarkers / Genes</div>
-                    {render_entity_tags(ent.get("biomarkers_genes",[]), "entity-tag-gene")}
-                </div>""", unsafe_allow_html=True)
-            with e3:
-                st.markdown(f"""
-                <div class="entity-box">
-                    <div class="entity-box-label">📍 Cancer Stage</div>
-                    {render_entity_tags(ent.get("stages",[]), "entity-tag-stage")}
-                </div>""", unsafe_allow_html=True)
-            with e4:
-                st.markdown(f"""
-                <div class="entity-box">
-                    <div class="entity-box-label">🫀 Anatomical Sites</div>
-                    {render_entity_tags(ent.get("anatomical_sites",[]))}
-                </div>""", unsafe_allow_html=True)
-
-            st.markdown("<br>", unsafe_allow_html=True)
-
-            # ChromaDB Filter
-            st.markdown("**🛡️ ChromaDB Metadata Filter Applied**")
-            filter_data = laqa_res.metadata_filters
-            if filter_data:
-                fcol1, fcol2 = st.columns([1, 2])
-                with fcol1:
-                    st.code(json.dumps(filter_data, indent=2), language="json")
-                with fcol2:
-                    st.markdown(f"""
-                    <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:14px 16px;font-size:0.88rem;color:#1D4ED8;margin-top:4px;">
-                        <b>What this means:</b><br><br>
-                        Before computing any vector distances, ChromaDB first filters to only the
-                        <b>{filter_data.get('cancer_type','')}</b> partition
-                        ({dist.get(filter_data.get('cancer_type',''), 'N/A'):,} chunks).
-                        This reduces the search space from 11,039 to only the relevant cancer domain — faster and more precise.
+                <div class="rl-box">
+                    <div class="rl-box-title">📝 Raw Patient Input Question:</div>
+                    <div style="font-size:0.98rem;color:#1E293B;margin-bottom:12px;padding:8px 12px;background:#F8FAFC;border-radius:6px;border:1px solid #E2E8F0;">
+                        "{user_query.strip()}"
                     </div>
-                    """, unsafe_allow_html=True)
-            else:
-                st.info("No metadata filter applied — broad search across all 11,039 chunks (general oncology question).")
+                    <div class="rl-box-title">🚀 RL Rewritten Clinical Query:</div>
+                    <div class="rl-box-query">
+                        "{rl_res.rewritten_query}"
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
 
+                # Metric Cards
+                f1, f2, f3, f4 = st.columns(4)
+                with f1:
+                    status_text = "PASS" if rl_res.fidelity_result.ok else "FALLBACK"
+                    status_color = "#10B981" if rl_res.fidelity_result.ok else "#EF4444"
+                    st.markdown(f"""
+                    <div class="metric-card">
+                        <div class="metric-label">🛡️ Fidelity Guard</div>
+                        <div class="metric-value" style="color:{status_color};">{status_text}</div>
+                        <div class="metric-unit">{"Safe to Retrieve" if rl_res.fidelity_result.ok else "Drift Intercepted"}</div>
+                    </div>""", unsafe_allow_html=True)
+                with f2:
+                    sim_pct = int(rl_res.fidelity_result.similarity_score * 100)
+                    st.markdown(f"""
+                    <div class="metric-card">
+                        <div class="metric-label">📊 Semantic Sim</div>
+                        <div class="metric-value" style="color:#10B981;">{sim_pct}%</div>
+                        <div class="metric-unit">Preserved Intent</div>
+                    </div>""", unsafe_allow_html=True)
+                with f3:
+                    st.markdown(f"""
+                    <div class="metric-card">
+                        <div class="metric-label">⏱️ Rewrite Latency</div>
+                        <div class="metric-value">{t_analysis:.1f} ms</div>
+                        <div class="metric-unit">Inference Time</div>
+                    </div>""", unsafe_allow_html=True)
+                with f4:
+                    st.markdown(f"""
+                    <div class="metric-card">
+                        <div class="metric-label">🧬 Cancer Detected</div>
+                        <div class="metric-value" style="font-size:1.0rem;">{target_cancer}</div>
+                        <div class="metric-unit">Target Domain</div>
+                    </div>""", unsafe_allow_html=True)
+
+                st.markdown("<br>", unsafe_allow_html=True)
+                if rl_res.fallback_triggered:
+                    st.warning(f"⚠️ **Fidelity Guard Fallback Triggered:** {rl_res.fallback_reason}. System automatically fell back to the original patient query to preserve medical safety.")
+                else:
+                    st.success("✅ **Medical Semantic Verification:** All clinical entities (cancer type, clinical stage, drugs, and negations) were verified and preserved.")
+
+            # TAB 3: RRF PROVENANCE (RL Mode Only)
+            with tab3:
+                st.markdown('<div class="section-header">🔀 Reciprocal Rank Fusion (RRF) Provenance</div>', unsafe_allow_html=True)
+                st.caption("Per the RRR architecture, ChromaDB is queried with BOTH the raw user query and the RL rewritten query. Rankings are merged using Reciprocal Rank Fusion.")
+
+                st.markdown("""
+                <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:12px 16px;font-size:0.85rem;color:#334155;margin-bottom:16px;">
+                    $$\\text{RRF Score}(d) = \\frac{1}{60 + \\text{Rank}_{\\text{raw}}(d)} + \\frac{1}{60 + \\text{Rank}_{\\text{rewrite}}(d)}$$
+                </div>
+                """, unsafe_allow_html=True)
+
+                rrf_table_data = []
+                for rank, chunk in enumerate(rrf_res.chunks, 1):
+                    prov = rrf_res.provenance.get(chunk.chunk_id, {})
+                    raw_r = prov.get("raw_query", "-")
+                    rew_r = prov.get("rewritten_query", "-")
+                    score = rrf_res.rrf_scores.get(chunk.chunk_id, 0.0)
+                    rrf_table_data.append({
+                        "Final Fused Rank": f"Rank #{rank}",
+                        "Source Document": chunk.source_document,
+                        "Section Heading": chunk.section_heading,
+                        "Raw Query Rank": f"Rank #{raw_r}" if raw_r != "-" else "Not in top 15",
+                        "RL Rewrite Rank": f"Rank #{rew_r}" if rew_r != "-" else "Not in top 15",
+                        "Fused RRF Score": f"{score:.5f}"
+                    })
+                st.dataframe(rrf_table_data, use_container_width=True)
+
+        else:
+            with tab2:
+                st.markdown('<div class="section-header">🧠 How LAQA Analyzed Your Question</div>', unsafe_allow_html=True)
+                st.caption("LAQA (Language-Aware Query Analyzer) processes the raw question in under 2ms to structure it before database search.")
+
+                m1, m2, m3, m4 = st.columns(4)
+                with m1:
+                    st.markdown(f"""
+                    <div class="metric-card">
+                        <div class="metric-label">🌐 Language</div>
+                        <div class="metric-value">{laqa_res.language}</div>
+                        <div class="metric-unit">Detected Script</div>
+                    </div>""", unsafe_allow_html=True)
+                with m2:
+                    st.markdown(f"""
+                    <div class="metric-card">
+                        <div class="metric-label">🧬 Cancer Type</div>
+                        <div class="metric-value" style="font-size:1.0rem;">{laqa_res.cancer_type or "General"}</div>
+                        <div class="metric-unit">Identified Domain</div>
+                    </div>""", unsafe_allow_html=True)
+                with m3:
+                    st.markdown(f"""
+                    <div class="metric-card">
+                        <div class="metric-label">🎯 Question Intent</div>
+                        <div class="metric-value" style="font-size:1.1rem;">{laqa_res.question_category.title()}</div>
+                        <div class="metric-unit">Clinical Category</div>
+                    </div>""", unsafe_allow_html=True)
+                with m4:
+                    conf_pct = int(laqa_res.confidence * 100)
+                    st.markdown(f"""
+                    <div class="metric-card">
+                        <div class="metric-label">📊 LAQA Confidence</div>
+                        <div class="metric-value" style="color:#10B981;">{conf_pct}%</div>
+                        <div class="metric-unit">Analysis Score</div>
+                    </div>""", unsafe_allow_html=True)
+
+                st.markdown("<br>", unsafe_allow_html=True)
+                st.markdown("**🔍 Normalized Search Query** *(boilerplate stripped)*")
+                st.info(f'"{laqa_res.normalized_query}"')
+
+                st.markdown("**🧬 Clinical Entities Extracted Automatically**")
+                ent = laqa_res.extracted_entities
+                e1, e2, e3, e4 = st.columns(4)
+                with e1:
+                    st.markdown(f"""
+                    <div class="entity-box">
+                        <div class="entity-box-label">💊 Drugs</div>
+                        {render_entity_tags(ent.get("drugs",[]), "entity-tag-drug")}
+                    </div>""", unsafe_allow_html=True)
+                with e2:
+                    st.markdown(f"""
+                    <div class="entity-box">
+                        <div class="entity-box-label">🧫 Biomarkers / Genes</div>
+                        {render_entity_tags(ent.get("biomarkers_genes",[]), "entity-tag-gene")}
+                    </div>""", unsafe_allow_html=True)
+                with e3:
+                    st.markdown(f"""
+                    <div class="entity-box">
+                        <div class="entity-box-label">📍 Cancer Stage</div>
+                        {render_entity_tags(ent.get("stages",[]), "entity-tag-stage")}
+                    </div>""", unsafe_allow_html=True)
+                with e4:
+                    st.markdown(f"""
+                    <div class="entity-box">
+                        <div class="entity-box-label">🫀 Anatomical Sites</div>
+                        {render_entity_tags(ent.get("anatomical_sites",[]))}
+                    </div>""", unsafe_allow_html=True)
+
+                st.markdown("<br>", unsafe_allow_html=True)
+                st.markdown("**🛡️ ChromaDB Metadata Filter Applied**")
+                filter_data = laqa_res.metadata_filters
+                if filter_data:
+                    fcol1, fcol2 = st.columns([1, 2])
+                    with fcol1:
+                        st.code(json.dumps(filter_data, indent=2), language="json")
+                    with fcol2:
+                        st.markdown(f"""
+                        <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:14px 16px;font-size:0.88rem;color:#1D4ED8;margin-top:4px;">
+                            <b>What this means:</b><br><br>
+                            Before computing any vector distances, ChromaDB first filters to only the
+                            <b>{filter_data.get('cancer_type','')}</b> partition
+                            ({dist.get(filter_data.get('cancer_type',''), 'N/A'):,} chunks).
+                            This reduces the search space from 11,039 to only the relevant cancer domain — faster and more precise.
+                        </div>
+                        """, unsafe_allow_html=True)
+                else:
+                    st.info("No metadata filter applied — broad search across all 11,039 chunks (general oncology question).")
 
         # ──────────────────────────────────────────────────────────────────
-        # TAB 3: EVIDENCE & CITATIONS
+        # TAB 4: EVIDENCE & CITATIONS
         # ──────────────────────────────────────────────────────────────────
-        with tab3:
+        with tab4:
             st.markdown('<div class="section-header">📚 Retrieved Evidence — Verified Guideline Citations</div>', unsafe_allow_html=True)
             st.caption(
                 f"Top **{len(chunks)}** chunks retrieved from 11,039 indexed clinical guidelines. "
@@ -980,7 +1192,6 @@ if run_btn:
                         st.markdown("**📃 Original Guideline Excerpt:**")
                         st.markdown(f'<div class="evidence-text">{chunk.text}</div>', unsafe_allow_html=True)
 
-                # Summary citation list
                 st.markdown("---")
                 st.markdown('<div class="section-header">📋 Citation Summary (APA-Style Reference List)</div>', unsafe_allow_html=True)
                 for i, cite in enumerate(ans_res.citations, 1):

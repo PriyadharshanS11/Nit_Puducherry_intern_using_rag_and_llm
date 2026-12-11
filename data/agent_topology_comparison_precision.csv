@@ -1,0 +1,13 @@
+Metric,1-Agent (Monolithic),Few-Agent (4 Clusters),11-Agent (Specialists)
+count,200,200,200
+avg_entity_recall,0.8564,0.8677,0.8777
+avg_citation_score,0.7462,0.75,0.7462
+hallucination_free_rate,0.92,0.91,0.89
+avg_rule_adherence,0.635,0.57,0.59
+avg_empathy_framing,0.3217,0.3317,0.3483
+avg_flesch_reading_ease,3.66,3.72,3.3
+avg_word_count,228.5,235.2,261.3
+avg_llm_calls,1.0,2.09,2.42
+avg_prompt_tokens,3794.5,6872.3,7636.8
+avg_latency_ms,6380.9,12457.2,15544.0
+avg_system_prompt_chars,7295.0,10124.8,10653.3

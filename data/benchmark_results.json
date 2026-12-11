@@ -1,0 +1,3262 @@
+{
+  "summary": {
+    "timestamp": 1794489913.6060133,
+    "total_questions": 20,
+    "k": 5,
+    "avg_laqa_score": 0.5374,
+    "avg_rl_score": 0.6211,
+    "overall_delta": 0.0837,
+    "overall_winner": "RL Rewriter",
+    "rl_wins": 4,
+    "laqa_wins": 0,
+    "ties": 16,
+    "laqa_hit_rate_pct": 30.0,
+    "rl_hit_rate_pct": 40.0,
+    "category_summary": {
+      "Single-Chunk": {
+        "count": 6,
+        "avg_laqa": 0.6333,
+        "avg_rl": 0.6917,
+        "delta": 0.0583
+      },
+      "Multi-Chunk": {
+        "count": 6,
+        "avg_laqa": 0.358,
+        "avg_rl": 0.3955,
+        "delta": 0.0375
+      },
+      "Emotional": {
+        "count": 6,
+        "avg_laqa": 0.55,
+        "avg_rl": 0.7167,
+        "delta": 0.1667
+      },
+      "Hinglish": {
+        "count": 2,
+        "avg_laqa": 0.75,
+        "avg_rl": 0.8,
+        "delta": 0.05
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "Q01",
+      "category": "Single-Chunk",
+      "difficulty": "Direct",
+      "question": "What is the recommended weekly dosing protocol for Cisplatin concurrent with radiation in FIGO Stage IA1 cervical cancer?",
+      "clinical_rationale": "Direct lookup of standard radiosensitizing weekly Cisplatin in microinvasive cervical cancer.",
+      "expected_cancer_type": "Cervical Cancer",
+      "expected_stage": "FIGO Stage IA1",
+      "expected_drugs": [
+        "Cisplatin"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Definitive Cisplatin 40 mg/m2 weekly dosing concurrent with radiation for Stage IA1 cervical cancer"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-CERV_03-P01-C0001",
+        "GYN-CERV_02-P01-C0001"
+      ],
+      "expected_chunks_count": 1,
+      "laqa_score": 1.0,
+      "laqa_latency_ms": 492.35,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-CERV_03-P01-C0001",
+          "similarity_score": 0.7512,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-CERV_03-P02-C0043",
+          "similarity_score": 0.7512,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-CERV_03-P04-C0085",
+          "similarity_score": 0.7512,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-CERV_03-P06-C0127",
+          "similarity_score": 0.7512,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-CERV_03-P08-C0169",
+          "similarity_score": 0.7512,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Definitive Cisplatin 40 mg/m2 weekly dosing concurrent with radiation for Stage IA1 cervical cancer",
+          "score": 1.0,
+          "match_type": "Exact Guideline Hit (1.00)",
+          "best_match_id": "GYN-CERV_03-P01-C0001",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": true,
+      "rl_score": 1.0,
+      "rl_latency_ms": 597.9,
+      "rl_rewritten_query": "What is the recommended weekly dosing protocol for Cisplatin concurrent with radiation in FIGO Stage IA1 cervical cancer?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-CERV_03-P01-C0001",
+          "similarity_score": 0.7512,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-CERV_03-P02-C0043",
+          "similarity_score": 0.7512,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-CERV_03-P04-C0085",
+          "similarity_score": 0.7512,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-CERV_03-P06-C0127",
+          "similarity_score": 0.7512,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-CERV_03-P08-C0169",
+          "similarity_score": 0.7512,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Definitive Cisplatin 40 mg/m2 weekly dosing concurrent with radiation for Stage IA1 cervical cancer",
+          "score": 1.0,
+          "match_type": "Exact Guideline Hit (1.00)",
+          "best_match_id": "GYN-CERV_03-P01-C0001",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": true,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q02",
+      "category": "Single-Chunk",
+      "difficulty": "Direct",
+      "question": "What is the 8-day intramuscular Methotrexate and Leucovorin rescue protocol used for FIGO GTN Stage I gestational trophoblastic neoplasia?",
+      "clinical_rationale": "Direct query for standard alternating MTX-Leucovorin regimen in low-risk non-metastatic GTN.",
+      "expected_cancer_type": "Gestational Trophoblastic Disease (GTD)",
+      "expected_stage": "FIGO GTN Stage I",
+      "expected_drugs": [
+        "Methotrexate"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-GTD_01-P01-C0001",
+          "weight": 1.0,
+          "role": "MTX 1.0 mg/kg IM days 1,3,5,7 with Leucovorin 0.1 mg/kg PO days 2,4,6,8 q14d protocol"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-GTD_03-P01-C0001",
+        "GYN-GTD_02-P01-C0001"
+      ],
+      "expected_chunks_count": 1,
+      "laqa_score": 0.9,
+      "laqa_latency_ms": 554.91,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-GTD_01-P04-C0073",
+          "similarity_score": 0.7234,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "FIGO/WHO Prognostic Scoring Index and Risk Stratification: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-GTD_02-P04-C0073",
+          "similarity_score": 0.7223,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "FIGO/WHO Prognostic Scoring Index and Risk Stratification: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-GTD_04-P09-C0178",
+          "similarity_score": 0.7214,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage IV (All Other Distant Metastatic Sites: Brain, Liver, Gastrointestinal Tract, Kidneys)",
+          "section_heading": "FIGO/WHO Prognostic Scoring Index and Risk Stratification: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-GTD_01-P05-C0103",
+          "similarity_score": 0.7491,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "Multi-Agent EMA-CO Chemotherapy in High-Risk Neoplasia: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-GTD_02-P05-C0103",
+          "similarity_score": 0.7465,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "Multi-Agent EMA-CO Chemotherapy in High-Risk Neoplasia: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-GTD_01-P01-C0001",
+          "weight": 1.0,
+          "role": "MTX 1.0 mg/kg IM days 1,3,5,7 with Leucovorin 0.1 mg/kg PO days 2,4,6,8 q14d protocol",
+          "score": 0.9,
+          "match_type": "High Clinical Equivalence (Same Stage & Regimen) (0.90)",
+          "best_match_id": "GYN-GTD_01-P04-C0073",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": true,
+      "rl_score": 0.9,
+      "rl_latency_ms": 722.93,
+      "rl_rewritten_query": "What is the 8-day intramuscular Methotrexate and Leucovorin rescue protocol used for FIGO GTN Stage I gestational trophoblastic neoplasia?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-GTD_01-P04-C0073",
+          "similarity_score": 0.7234,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "FIGO/WHO Prognostic Scoring Index and Risk Stratification: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-GTD_02-P04-C0073",
+          "similarity_score": 0.7223,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "FIGO/WHO Prognostic Scoring Index and Risk Stratification: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-GTD_04-P09-C0178",
+          "similarity_score": 0.7214,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage IV (All Other Distant Metastatic Sites: Brain, Liver, Gastrointestinal Tract, Kidneys)",
+          "section_heading": "FIGO/WHO Prognostic Scoring Index and Risk Stratification: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-GTD_02-P09-C0178",
+          "similarity_score": 0.7186,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage IV (All Other Distant Metastatic Sites: Brain, Liver, Gastrointestinal Tract, Kidneys)",
+          "section_heading": "FIGO/WHO Prognostic Scoring Index and Risk Stratification: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-GTD_04-P04-C0073",
+          "similarity_score": 0.7166,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "FIGO/WHO Prognostic Scoring Index and Risk Stratification: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-GTD_01-P01-C0001",
+          "weight": 1.0,
+          "role": "MTX 1.0 mg/kg IM days 1,3,5,7 with Leucovorin 0.1 mg/kg PO days 2,4,6,8 q14d protocol",
+          "score": 0.9,
+          "match_type": "High Clinical Equivalence (Same Stage & Regimen) (0.90)",
+          "best_match_id": "GYN-GTD_01-P04-C0073",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": true,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q03",
+      "category": "Single-Chunk",
+      "difficulty": "Direct",
+      "question": "What is the standard intravenous Carboplatin and Paclitaxel dosing regimen for FIGO Stage IA epithelial ovarian cancer following primary debulking surgery?",
+      "clinical_rationale": "Standard first-line cytotoxic doublet administration protocol following optimal primary debulking.",
+      "expected_cancer_type": "Ovarian Cancer",
+      "expected_stage": "FIGO Stage IA",
+      "expected_drugs": [
+        "Carboplatin",
+        "Paclitaxel"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-OVAR_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Carboplatin AUC 5-6 IV + Paclitaxel 175 mg/m2 IV q21d post-PDS protocol"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-OVAR_03-P01-C0001",
+        "GYN-OVAR_02-P01-C0001"
+      ],
+      "expected_chunks_count": 1,
+      "laqa_score": 0.65,
+      "laqa_latency_ms": 613.14,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-OVAR_03-P03-C0058",
+          "similarity_score": 0.7832,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIA (Extension to Uterus or Fallopian Tubes)",
+          "section_heading": "Neoadjuvant Chemotherapy and Interval Debulking Criteria: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-OVAR_03-P07-C0136",
+          "similarity_score": 0.7832,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIA (Extension to Uterus or Fallopian Tubes)",
+          "section_heading": "Neoadjuvant Chemotherapy and Interval Debulking Criteria: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-OVAR_03-P10-C0214",
+          "similarity_score": 0.7832,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIA (Extension to Uterus or Fallopian Tubes)",
+          "section_heading": "Neoadjuvant Chemotherapy and Interval Debulking Criteria: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-OVAR_03-P14-C0292",
+          "similarity_score": 0.7832,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIA (Extension to Uterus or Fallopian Tubes)",
+          "section_heading": "Neoadjuvant Chemotherapy and Interval Debulking Criteria: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-OVAR_03-P03-C0064",
+          "similarity_score": 0.7718,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IVA (Pleural Effusion with Positive Cytology)",
+          "section_heading": "Neoadjuvant Chemotherapy and Interval Debulking Criteria: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Carboplatin AUC 5-6 IV + Paclitaxel 175 mg/m2 IV q21d post-PDS protocol",
+          "score": 0.65,
+          "match_type": "Therapeutic Agent / Regimen Match (0.65)",
+          "best_match_id": "GYN-OVAR_03-P03-C0058",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 1.0,
+      "rl_latency_ms": 639.34,
+      "rl_rewritten_query": "What is the standard intravenous Carboplatin and Paclitaxel dosing regimen for FIGO Stage IA epithelial ovarian cancer following primary debulking surgery?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-OVAR_03-P01-C0001",
+          "similarity_score": 0.7629,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IA (Tumor Limited to One Ovary, Capsule Intact, No Ascites)",
+          "section_heading": "Surgical Cytoreduction and R0 Resection Goals: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-OVAR_03-P04-C0079",
+          "similarity_score": 0.7629,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IA (Tumor Limited to One Ovary, Capsule Intact, No Ascites)",
+          "section_heading": "Surgical Cytoreduction and R0 Resection Goals: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-OVAR_03-P08-C0157",
+          "similarity_score": 0.7629,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IA (Tumor Limited to One Ovary, Capsule Intact, No Ascites)",
+          "section_heading": "Surgical Cytoreduction and R0 Resection Goals: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-OVAR_03-P11-C0235",
+          "similarity_score": 0.7629,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IA (Tumor Limited to One Ovary, Capsule Intact, No Ascites)",
+          "section_heading": "Surgical Cytoreduction and R0 Resection Goals: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-OVAR_03-P15-C0313",
+          "similarity_score": 0.7629,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IA (Tumor Limited to One Ovary, Capsule Intact, No Ascites)",
+          "section_heading": "Surgical Cytoreduction and R0 Resection Goals: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Carboplatin AUC 5-6 IV + Paclitaxel 175 mg/m2 IV q21d post-PDS protocol",
+          "score": 1.0,
+          "match_type": "Exact Guideline Hit (1.00)",
+          "best_match_id": "GYN-OVAR_03-P01-C0001",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": true,
+      "delta": 0.35,
+      "winner": "RL"
+    },
+    {
+      "id": "Q04",
+      "category": "Single-Chunk",
+      "difficulty": "Nuanced",
+      "question": "What antibody-drug conjugate is indicated for an ovarian cancer patient with platinum-resistant recurrence who overexpresses FR-alpha, and what is the weight-based dosing?",
+      "clinical_rationale": "Requires semantic resolution of 'FR-alpha antibody-drug conjugate' to Mirvetuximab Soravtansine adjusted ideal body weight dosing.",
+      "expected_cancer_type": "Ovarian Cancer",
+      "expected_stage": "Platinum-Resistant Relapse",
+      "expected_drugs": [
+        "Mirvetuximab Soravtansine"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-OVAR_01-P01-C0003",
+          "weight": 1.0,
+          "role": "Mirvetuximab Soravtansine 6 mg/kg AIBW IV q3w for FRalpha+ platinum-resistant ovarian cancer"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-OVAR_01-P01-C0006"
+      ],
+      "expected_chunks_count": 1,
+      "laqa_score": 0.3,
+      "laqa_latency_ms": 322.51,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-OVAR_06-P03-C0059",
+          "similarity_score": 0.6165,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIB (Extension to Other Pelvic Intraperitoneal Tissues)",
+          "section_heading": "Novel Antibody-Drug Conjugates in Platinum-Resistant Relapse: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-OVAR_06-P07-C0137",
+          "similarity_score": 0.6165,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIB (Extension to Other Pelvic Intraperitoneal Tissues)",
+          "section_heading": "Novel Antibody-Drug Conjugates in Platinum-Resistant Relapse: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-OVAR_06-P10-C0215",
+          "similarity_score": 0.6165,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIB (Extension to Other Pelvic Intraperitoneal Tissues)",
+          "section_heading": "Novel Antibody-Drug Conjugates in Platinum-Resistant Relapse: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-OVAR_06-P14-C0293",
+          "similarity_score": 0.6165,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIB (Extension to Other Pelvic Intraperitoneal Tissues)",
+          "section_heading": "Novel Antibody-Drug Conjugates in Platinum-Resistant Relapse: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-OVAR_05-P01-C0011",
+          "similarity_score": 0.6105,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIIC (Macroscopic Peritoneal Metastases > 2 cm or Capsular Liver/Spleen)",
+          "section_heading": "Novel Antibody-Drug Conjugates in Platinum-Resistant Relapse: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Niraparib"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0003",
+          "weight": 1.0,
+          "role": "Mirvetuximab Soravtansine 6 mg/kg AIBW IV q3w for FRalpha+ platinum-resistant ovarian cancer",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-OVAR_06-P03-C0059",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 0.3,
+      "rl_latency_ms": 590.87,
+      "rl_rewritten_query": "What antibody-drug conjugate is indicated for an ovarian cancer patient with platinum-resistant recurrence who overexpresses FR-alpha, and what is the weight-based dosing?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-OVAR_06-P03-C0059",
+          "similarity_score": 0.6165,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIB (Extension to Other Pelvic Intraperitoneal Tissues)",
+          "section_heading": "Novel Antibody-Drug Conjugates in Platinum-Resistant Relapse: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-OVAR_06-P07-C0137",
+          "similarity_score": 0.6165,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIB (Extension to Other Pelvic Intraperitoneal Tissues)",
+          "section_heading": "Novel Antibody-Drug Conjugates in Platinum-Resistant Relapse: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-OVAR_06-P10-C0215",
+          "similarity_score": 0.6165,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIB (Extension to Other Pelvic Intraperitoneal Tissues)",
+          "section_heading": "Novel Antibody-Drug Conjugates in Platinum-Resistant Relapse: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-OVAR_06-P14-C0293",
+          "similarity_score": 0.6165,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIB (Extension to Other Pelvic Intraperitoneal Tissues)",
+          "section_heading": "Novel Antibody-Drug Conjugates in Platinum-Resistant Relapse: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-OVAR_05-P01-C0011",
+          "similarity_score": 0.6105,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIIC (Macroscopic Peritoneal Metastases > 2 cm or Capsular Liver/Spleen)",
+          "section_heading": "Novel Antibody-Drug Conjugates in Platinum-Resistant Relapse: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Niraparib"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0003",
+          "weight": 1.0,
+          "role": "Mirvetuximab Soravtansine 6 mg/kg AIBW IV q3w for FRalpha+ platinum-resistant ovarian cancer",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-OVAR_06-P03-C0059",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": false,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q05",
+      "category": "Single-Chunk",
+      "difficulty": "Nuanced",
+      "question": "For a patient starting PARP inhibitor maintenance after first-line platinum with body weight under 77 kg and baseline platelets 120,000, what daily dose should be prescribed?",
+      "clinical_rationale": "Requires understanding individualised starting dose (ISD) guidelines for Niraparib based on weight and platelet thresholds.",
+      "expected_cancer_type": "Ovarian Cancer",
+      "expected_stage": "Maintenance / First-Line",
+      "expected_drugs": [
+        "Niraparib"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-OVAR_01-P01-C0002",
+          "weight": 1.0,
+          "role": "Niraparib individualised starting dose 200 mg daily for weight < 77kg or platelets < 150k"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-OVAR_01-P01-C0005"
+      ],
+      "expected_chunks_count": 1,
+      "laqa_score": 0.65,
+      "laqa_latency_ms": 280.6,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-OVAR_05-P04-C0068",
+          "similarity_score": 0.5617,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IC1 (Surgical Capsule Rupture / Intraoperative Spill)",
+          "section_heading": "First-Line Platinum-Based Chemotherapy and Regimens: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-OVAR_05-P07-C0146",
+          "similarity_score": 0.5617,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IC1 (Surgical Capsule Rupture / Intraoperative Spill)",
+          "section_heading": "First-Line Platinum-Based Chemotherapy and Regimens: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-OVAR_05-P11-C0224",
+          "similarity_score": 0.5617,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IC1 (Surgical Capsule Rupture / Intraoperative Spill)",
+          "section_heading": "First-Line Platinum-Based Chemotherapy and Regimens: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-OVAR_05-P14-C0302",
+          "similarity_score": 0.5617,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IC1 (Surgical Capsule Rupture / Intraoperative Spill)",
+          "section_heading": "First-Line Platinum-Based Chemotherapy and Regimens: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-OVAR_01-P04-C0068",
+          "similarity_score": 0.5586,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IC1 (Surgical Capsule Rupture / Intraoperative Spill)",
+          "section_heading": "First-Line Platinum-Based Chemotherapy and Regimens: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Niraparib"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0002",
+          "weight": 1.0,
+          "role": "Niraparib individualised starting dose 200 mg daily for weight < 77kg or platelets < 150k",
+          "score": 0.65,
+          "match_type": "Therapeutic Agent / Regimen Match (0.65)",
+          "best_match_id": "GYN-OVAR_05-P04-C0068",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 0.65,
+      "rl_latency_ms": 7229.09,
+      "rl_rewritten_query": "For a patient starting PARP inhibitor maintenance after first-line platinum with body weight under 77 kg and baseline platelets 120,000, what daily dose should be prescribed?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-OVAR_05-P04-C0068",
+          "similarity_score": 0.5617,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IC1 (Surgical Capsule Rupture / Intraoperative Spill)",
+          "section_heading": "First-Line Platinum-Based Chemotherapy and Regimens: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-OVAR_05-P07-C0146",
+          "similarity_score": 0.5617,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IC1 (Surgical Capsule Rupture / Intraoperative Spill)",
+          "section_heading": "First-Line Platinum-Based Chemotherapy and Regimens: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-OVAR_05-P11-C0224",
+          "similarity_score": 0.5617,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IC1 (Surgical Capsule Rupture / Intraoperative Spill)",
+          "section_heading": "First-Line Platinum-Based Chemotherapy and Regimens: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-OVAR_05-P14-C0302",
+          "similarity_score": 0.5617,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IC1 (Surgical Capsule Rupture / Intraoperative Spill)",
+          "section_heading": "First-Line Platinum-Based Chemotherapy and Regimens: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Niraparib"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-OVAR_01-P04-C0068",
+          "similarity_score": 0.5586,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IC1 (Surgical Capsule Rupture / Intraoperative Spill)",
+          "section_heading": "First-Line Platinum-Based Chemotherapy and Regimens: Maintenance PARP Inhibitor Monotherapy",
+          "drugs_mentioned": "Niraparib"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0002",
+          "weight": 1.0,
+          "role": "Niraparib individualised starting dose 200 mg daily for weight < 77kg or platelets < 150k",
+          "score": 0.65,
+          "match_type": "Therapeutic Agent / Regimen Match (0.65)",
+          "best_match_id": "GYN-OVAR_05-P04-C0068",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": false,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q06",
+      "category": "Single-Chunk",
+      "difficulty": "Nuanced",
+      "question": "A patient with recurrent endometrial adenocarcinoma progressing after prior systemic therapy is eligible for dual immunotherapy and tyrosine kinase inhibitor therapy. What are the specific dosing regimens for this combination?",
+      "clinical_rationale": "Requires identifying the KEYNOTE-775 / Study 309 regimen (Pembrolizumab + Lenvatinib) without explicit naming in the prompt.",
+      "expected_cancer_type": "Uterine (Endometrial) Cancer",
+      "expected_stage": "Advanced / Recurrent",
+      "expected_drugs": [
+        "Pembrolizumab",
+        "Lenvatinib"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-UTER_01-P01-C0002",
+          "weight": 1.0,
+          "role": "Pembrolizumab 200 mg IV q3w + Lenvatinib 20 mg PO daily combination protocol"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-UTER_01-P01-C0005"
+      ],
+      "expected_chunks_count": 1,
+      "laqa_score": 0.3,
+      "laqa_latency_ms": 4464.15,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-UTER_04-P03-C0046",
+          "similarity_score": 0.6644,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIC (Aggressive Histology: Serous, Clear Cell, or Carcinosarcoma)",
+          "section_heading": "Immunotherapy Innovations in Mismatch Repair-Deficient Disease: Systemic Combination Chemotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-UTER_04-P06-C0124",
+          "similarity_score": 0.6644,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIC (Aggressive Histology: Serous, Clear Cell, or Carcinosarcoma)",
+          "section_heading": "Immunotherapy Innovations in Mismatch Repair-Deficient Disease: Systemic Combination Chemotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-UTER_04-P10-C0202",
+          "similarity_score": 0.6644,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIC (Aggressive Histology: Serous, Clear Cell, or Carcinosarcoma)",
+          "section_heading": "Immunotherapy Innovations in Mismatch Repair-Deficient Disease: Systemic Combination Chemotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-UTER_04-P13-C0280",
+          "similarity_score": 0.6644,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIC (Aggressive Histology: Serous, Clear Cell, or Carcinosarcoma)",
+          "section_heading": "Immunotherapy Innovations in Mismatch Repair-Deficient Disease: Systemic Combination Chemotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-UTER_04-P02-C0040",
+          "similarity_score": 0.6627,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IA1 (Non-Aggressive Histology Confined to Endometrium / Polyp)",
+          "section_heading": "Immunotherapy Innovations in Mismatch Repair-Deficient Disease: Systemic Combination Chemotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-UTER_01-P01-C0002",
+          "weight": 1.0,
+          "role": "Pembrolizumab 200 mg IV q3w + Lenvatinib 20 mg PO daily combination protocol",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-UTER_04-P03-C0046",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 0.3,
+      "rl_latency_ms": 6401.22,
+      "rl_rewritten_query": "A patient with recurrent endometrial adenocarcinoma progressing after prior systemic therapy is eligible for dual immunotherapy and tyrosine kinase inhibitor therapy. What are the specific dosing regimens for this combination?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-UTER_04-P03-C0046",
+          "similarity_score": 0.6644,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIC (Aggressive Histology: Serous, Clear Cell, or Carcinosarcoma)",
+          "section_heading": "Immunotherapy Innovations in Mismatch Repair-Deficient Disease: Systemic Combination Chemotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-UTER_04-P06-C0124",
+          "similarity_score": 0.6644,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIC (Aggressive Histology: Serous, Clear Cell, or Carcinosarcoma)",
+          "section_heading": "Immunotherapy Innovations in Mismatch Repair-Deficient Disease: Systemic Combination Chemotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-UTER_04-P10-C0202",
+          "similarity_score": 0.6644,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIC (Aggressive Histology: Serous, Clear Cell, or Carcinosarcoma)",
+          "section_heading": "Immunotherapy Innovations in Mismatch Repair-Deficient Disease: Systemic Combination Chemotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-UTER_04-P13-C0280",
+          "similarity_score": 0.6644,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIC (Aggressive Histology: Serous, Clear Cell, or Carcinosarcoma)",
+          "section_heading": "Immunotherapy Innovations in Mismatch Repair-Deficient Disease: Systemic Combination Chemotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-UTER_04-P02-C0040",
+          "similarity_score": 0.6627,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IA1 (Non-Aggressive Histology Confined to Endometrium / Polyp)",
+          "section_heading": "Immunotherapy Innovations in Mismatch Repair-Deficient Disease: Systemic Combination Chemotherapy",
+          "drugs_mentioned": "Carboplatin + Paclitaxel"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-UTER_01-P01-C0002",
+          "weight": 1.0,
+          "role": "Pembrolizumab 200 mg IV q3w + Lenvatinib 20 mg PO daily combination protocol",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-UTER_04-P03-C0046",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": false,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q07",
+      "category": "Multi-Chunk",
+      "difficulty": "Direct",
+      "question": "How does the first-line systemic management differ between microinvasive FIGO Stage IA1 and locally invasive FIGO Stage IB2 cervical carcinoma?",
+      "clinical_rationale": "Direct comparative analysis between two distinct FIGO cervical cancer staging cohorts (n=2, 50% each).",
+      "expected_cancer_type": "Cervical Cancer",
+      "expected_stage": "FIGO Stage IA1 vs IB2",
+      "expected_drugs": [
+        "Cisplatin"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 0.5,
+          "role": "Stage IA1: Definitive CCRT with weekly Cisplatin 40 mg/m2"
+        },
+        {
+          "chunk_id": "GYN-CERV_01-P01-C0004",
+          "weight": 0.5,
+          "role": "Stage IB2: Systemic immunotherapy integration and expanded Cisplatin chemotherapy"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-CERV_03-P01-C0001",
+        "GYN-CERV_03-P01-C0004"
+      ],
+      "expected_chunks_count": 2,
+      "laqa_score": 0.3,
+      "laqa_latency_ms": 3079.21,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-CERV_03-P01-C0003",
+          "similarity_score": 0.6497,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IB1 (Invasive Carcinoma >= 5 mm to < 2 cm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-CERV_03-P03-C0045",
+          "similarity_score": 0.6497,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IB1 (Invasive Carcinoma >= 5 mm to < 2 cm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-CERV_03-P04-C0087",
+          "similarity_score": 0.6497,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IB1 (Invasive Carcinoma >= 5 mm to < 2 cm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-CERV_03-P06-C0129",
+          "similarity_score": 0.6497,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IB1 (Invasive Carcinoma >= 5 mm to < 2 cm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-CERV_03-P08-C0171",
+          "similarity_score": 0.6497,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IB1 (Invasive Carcinoma >= 5 mm to < 2 cm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 0.5,
+          "role": "Stage IA1: Definitive CCRT with weekly Cisplatin 40 mg/m2",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-CERV_03-P01-C0003",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0004",
+          "weight": 0.5,
+          "role": "Stage IB2: Systemic immunotherapy integration and expanded Cisplatin chemotherapy",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-CERV_03-P01-C0003",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 0.525,
+      "rl_latency_ms": 7106.25,
+      "rl_rewritten_query": "How does the first-line systemic management differ between microinvasive FIGO Stage IA1 and locally invasive FIGO Stage IB2 cervical carcinoma?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-CERV_03-P01-C0015",
+          "similarity_score": 0.6054,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-CERV_03-P03-C0057",
+          "similarity_score": 0.6054,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-CERV_03-P05-C0099",
+          "similarity_score": 0.6054,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-CERV_03-P07-C0141",
+          "similarity_score": 0.6054,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-CERV_03-P09-C0183",
+          "similarity_score": 0.6054,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 0.5,
+          "role": "Stage IA1: Definitive CCRT with weekly Cisplatin 40 mg/m2",
+          "score": 0.75,
+          "match_type": "Stage-Level Clinical Match (0.75)",
+          "best_match_id": "GYN-CERV_03-P01-C0015",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0004",
+          "weight": 0.5,
+          "role": "Stage IB2: Systemic immunotherapy integration and expanded Cisplatin chemotherapy",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-CERV_03-P01-C0015",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": false,
+      "delta": 0.225,
+      "winner": "RL"
+    },
+    {
+      "id": "Q08",
+      "category": "Multi-Chunk",
+      "difficulty": "Direct",
+      "question": "Compare the chemotherapy protocols for low-risk versus high-risk gestational trophoblastic neoplasia, including specific drug components and dosing for both.",
+      "clinical_rationale": "Direct side-by-side protocol comparison between single-agent MTX and multi-agent EMA-CO (n=2, 50% each).",
+      "expected_cancer_type": "Gestational Trophoblastic Disease (GTD)",
+      "expected_stage": "Low-Risk vs High-Risk GTN",
+      "expected_drugs": [
+        "Methotrexate",
+        "EMA-CO Regimen (Day 1-2)"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-GTD_01-P01-C0001",
+          "weight": 0.5,
+          "role": "Low-Risk GTN: Single-agent Methotrexate 8-day protocol with Leucovorin rescue"
+        },
+        {
+          "chunk_id": "GYN-GTD_01-P01-C0002",
+          "weight": 0.5,
+          "role": "High-Risk GTN: Multi-agent EMA-CO regimen (Etoposide, MTX, Actinomycin D, Cyclophosphamide, Vincristine)"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-GTD_01-P01-C0005"
+      ],
+      "expected_chunks_count": 2,
+      "laqa_score": 0.3,
+      "laqa_latency_ms": 3349.05,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-GTD_04-P07-C0138",
+          "similarity_score": 0.7677,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score >= 7 (High-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Multi-Agent EMA-CO Chemotherapy in High-Risk Neoplasia: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-GTD_02-P04-C0078",
+          "similarity_score": 0.7667,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score >= 7 (High-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Genetic and Pathologic Differences: Complete vs Partial Mole: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-GTD_01-P07-C0138",
+          "similarity_score": 0.7661,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score >= 7 (High-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Multi-Agent EMA-CO Chemotherapy in High-Risk Neoplasia: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-GTD_02-P06-C0120",
+          "similarity_score": 0.7659,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score >= 7 (High-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Genetic and Pathologic Differences: Complete vs Partial Mole: Multi-Agent EMA-CO Chemotherapy (High Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-GTD_02-P07-C0138",
+          "similarity_score": 0.7658,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score >= 7 (High-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Multi-Agent EMA-CO Chemotherapy in High-Risk Neoplasia: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-GTD_01-P01-C0001",
+          "weight": 0.5,
+          "role": "Low-Risk GTN: Single-agent Methotrexate 8-day protocol with Leucovorin rescue",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-GTD_04-P07-C0138",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-GTD_01-P01-C0002",
+          "weight": 0.5,
+          "role": "High-Risk GTN: Multi-agent EMA-CO regimen (Etoposide, MTX, Actinomycin D, Cyclophosphamide, Vincristine)",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-GTD_04-P07-C0138",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 0.3,
+      "rl_latency_ms": 6949.59,
+      "rl_rewritten_query": "Compare the chemotherapy protocols for low-risk versus high-risk gestational trophoblastic neoplasia, including specific drug components and dosing for both.",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-GTD_04-P07-C0138",
+          "similarity_score": 0.7677,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score >= 7 (High-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Multi-Agent EMA-CO Chemotherapy in High-Risk Neoplasia: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-GTD_02-P04-C0078",
+          "similarity_score": 0.7667,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score >= 7 (High-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Genetic and Pathologic Differences: Complete vs Partial Mole: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-GTD_01-P07-C0138",
+          "similarity_score": 0.7661,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score >= 7 (High-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Multi-Agent EMA-CO Chemotherapy in High-Risk Neoplasia: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-GTD_02-P06-C0120",
+          "similarity_score": 0.7659,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score >= 7 (High-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Genetic and Pathologic Differences: Complete vs Partial Mole: Multi-Agent EMA-CO Chemotherapy (High Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-GTD_02-P07-C0138",
+          "similarity_score": 0.7658,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score >= 7 (High-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Multi-Agent EMA-CO Chemotherapy in High-Risk Neoplasia: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-GTD_01-P01-C0001",
+          "weight": 0.5,
+          "role": "Low-Risk GTN: Single-agent Methotrexate 8-day protocol with Leucovorin rescue",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-GTD_04-P07-C0138",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-GTD_01-P01-C0002",
+          "weight": 0.5,
+          "role": "High-Risk GTN: Multi-agent EMA-CO regimen (Etoposide, MTX, Actinomycin D, Cyclophosphamide, Vincristine)",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-GTD_04-P07-C0138",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": false,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q09",
+      "category": "Multi-Chunk",
+      "difficulty": "Direct",
+      "question": "Describe the progressive surgical and adjuvant treatment escalation across early-stage vulvar cancer from FIGO Stage IA through Stage II.",
+      "clinical_rationale": "Chronological surgical/adjuvant staging step across three stages requiring 3 distinct chunks (n=3, 34%/33%/33%).",
+      "expected_cancer_type": "Vulval (Vulvar) Cancer",
+      "expected_stage": "Stage IA, IB, II",
+      "expected_drugs": [
+        "Cisplatin",
+        "Carboplatin + Paclitaxel",
+        "Capecitabine"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-VULV_01-P01-C0001",
+          "weight": 0.34,
+          "role": "Stage IA: Radical local excision with stromal invasion <= 1.0 mm"
+        },
+        {
+          "chunk_id": "GYN-VULV_01-P01-C0002",
+          "weight": 0.33,
+          "role": "Stage IB: Surgical margin clearance > 8 mm and adjuvant groin/pelvic chemoradiation"
+        },
+        {
+          "chunk_id": "GYN-VULV_01-P01-C0003",
+          "weight": 0.33,
+          "role": "Stage II: Inguinofemoral lymphadenectomy and Capecitabine radiosensitization"
+        }
+      ],
+      "equivalent_chunks": [],
+      "expected_chunks_count": 3,
+      "laqa_score": 0.3,
+      "laqa_latency_ms": 3239.9,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-VULV_05-P01-C0004",
+          "similarity_score": 0.7255,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IIIA (1-2 Lymph Node Metastases, Each < 5 mm)",
+          "section_heading": "Adjuvant Chemoradiation Criteria for Nodal Metastasis: Neoadjuvant Chemoradiation for Locally Advanced Disease",
+          "drugs_mentioned": "Fluorouracil (5-FU)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-VULV_05-P02-C0044",
+          "similarity_score": 0.7255,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IIIA (1-2 Lymph Node Metastases, Each < 5 mm)",
+          "section_heading": "Adjuvant Chemoradiation Criteria for Nodal Metastasis: Neoadjuvant Chemoradiation for Locally Advanced Disease",
+          "drugs_mentioned": "Fluorouracil (5-FU)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-VULV_05-P04-C0084",
+          "similarity_score": 0.7255,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IIIA (1-2 Lymph Node Metastases, Each < 5 mm)",
+          "section_heading": "Adjuvant Chemoradiation Criteria for Nodal Metastasis: Neoadjuvant Chemoradiation for Locally Advanced Disease",
+          "drugs_mentioned": "Fluorouracil (5-FU)"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-VULV_05-P06-C0124",
+          "similarity_score": 0.7255,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IIIA (1-2 Lymph Node Metastases, Each < 5 mm)",
+          "section_heading": "Adjuvant Chemoradiation Criteria for Nodal Metastasis: Neoadjuvant Chemoradiation for Locally Advanced Disease",
+          "drugs_mentioned": "Fluorouracil (5-FU)"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-VULV_05-P08-C0164",
+          "similarity_score": 0.7255,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IIIA (1-2 Lymph Node Metastases, Each < 5 mm)",
+          "section_heading": "Adjuvant Chemoradiation Criteria for Nodal Metastasis: Neoadjuvant Chemoradiation for Locally Advanced Disease",
+          "drugs_mentioned": "Fluorouracil (5-FU)"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-VULV_01-P01-C0001",
+          "weight": 0.34,
+          "role": "Stage IA: Radical local excision with stromal invasion <= 1.0 mm",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-VULV_05-P01-C0004",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-VULV_01-P01-C0002",
+          "weight": 0.33,
+          "role": "Stage IB: Surgical margin clearance > 8 mm and adjuvant groin/pelvic chemoradiation",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-VULV_05-P01-C0004",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-VULV_01-P01-C0003",
+          "weight": 0.33,
+          "role": "Stage II: Inguinofemoral lymphadenectomy and Capecitabine radiosensitization",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-VULV_05-P01-C0004",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 0.3,
+      "rl_latency_ms": 5752.5,
+      "rl_rewritten_query": "Describe the progressive surgical and adjuvant treatment escalation across early-stage vulvar cancer from FIGO Stage IA through Stage II.",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-VULV_05-P01-C0004",
+          "similarity_score": 0.7255,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IIIA (1-2 Lymph Node Metastases, Each < 5 mm)",
+          "section_heading": "Adjuvant Chemoradiation Criteria for Nodal Metastasis: Neoadjuvant Chemoradiation for Locally Advanced Disease",
+          "drugs_mentioned": "Fluorouracil (5-FU)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-VULV_05-P02-C0044",
+          "similarity_score": 0.7255,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IIIA (1-2 Lymph Node Metastases, Each < 5 mm)",
+          "section_heading": "Adjuvant Chemoradiation Criteria for Nodal Metastasis: Neoadjuvant Chemoradiation for Locally Advanced Disease",
+          "drugs_mentioned": "Fluorouracil (5-FU)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-VULV_05-P04-C0084",
+          "similarity_score": 0.7255,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IIIA (1-2 Lymph Node Metastases, Each < 5 mm)",
+          "section_heading": "Adjuvant Chemoradiation Criteria for Nodal Metastasis: Neoadjuvant Chemoradiation for Locally Advanced Disease",
+          "drugs_mentioned": "Fluorouracil (5-FU)"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-VULV_05-P06-C0124",
+          "similarity_score": 0.7255,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IIIA (1-2 Lymph Node Metastases, Each < 5 mm)",
+          "section_heading": "Adjuvant Chemoradiation Criteria for Nodal Metastasis: Neoadjuvant Chemoradiation for Locally Advanced Disease",
+          "drugs_mentioned": "Fluorouracil (5-FU)"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-VULV_05-P08-C0164",
+          "similarity_score": 0.7255,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IIIA (1-2 Lymph Node Metastases, Each < 5 mm)",
+          "section_heading": "Adjuvant Chemoradiation Criteria for Nodal Metastasis: Neoadjuvant Chemoradiation for Locally Advanced Disease",
+          "drugs_mentioned": "Fluorouracil (5-FU)"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-VULV_01-P01-C0001",
+          "weight": 0.34,
+          "role": "Stage IA: Radical local excision with stromal invasion <= 1.0 mm",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-VULV_05-P01-C0004",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-VULV_01-P01-C0002",
+          "weight": 0.33,
+          "role": "Stage IB: Surgical margin clearance > 8 mm and adjuvant groin/pelvic chemoradiation",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-VULV_05-P01-C0004",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-VULV_01-P01-C0003",
+          "weight": 0.33,
+          "role": "Stage II: Inguinofemoral lymphadenectomy and Capecitabine radiosensitization",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-VULV_05-P01-C0004",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": false,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q10",
+      "category": "Multi-Chunk",
+      "difficulty": "Nuanced",
+      "question": "In newly diagnosed advanced ovarian carcinoma, what are the clinical criteria connecting primary debulking surgical resectability, first-line platinum-taxane adjuvant therapy, and subsequent maintenance PARP inhibition?",
+      "clinical_rationale": "Comprehensive clinical management trajectory requiring integration of surgical oncology, chemotherapy, and maintenance (n=3, 35%/35%/30%).",
+      "expected_cancer_type": "Ovarian Cancer",
+      "expected_stage": "Stage I - Advanced Ovarian",
+      "expected_drugs": [
+        "Carboplatin + Paclitaxel",
+        "Niraparib"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-OVAR_01-P01-C0001",
+          "weight": 0.35,
+          "role": "Primary debulking surgery R0 resection goals and adjuvant Carboplatin + Paclitaxel"
+        },
+        {
+          "chunk_id": "GYN-OVAR_01-P01-C0002",
+          "weight": 0.35,
+          "role": "First-line platinum response criteria and Niraparib maintenance dosing"
+        },
+        {
+          "chunk_id": "GYN-OVAR_01-P01-C0004",
+          "weight": 0.3,
+          "role": "Interval debulking criteria and maintenance PARP inhibitor monotherapy"
+        }
+      ],
+      "equivalent_chunks": [],
+      "expected_chunks_count": 3,
+      "laqa_score": 0.3,
+      "laqa_latency_ms": 3277.31,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-OVAR_05-P03-C0045",
+          "similarity_score": 0.6898,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIA (Extension to Uterus or Fallopian Tubes)",
+          "section_heading": "PARP Inhibitor Maintenance in BRCA and HRD-Positive Tumors: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Mirvetuximab Soravtansine"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-OVAR_05-P06-C0123",
+          "similarity_score": 0.6898,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIA (Extension to Uterus or Fallopian Tubes)",
+          "section_heading": "PARP Inhibitor Maintenance in BRCA and HRD-Positive Tumors: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Mirvetuximab Soravtansine"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-OVAR_05-P10-C0201",
+          "similarity_score": 0.6898,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIA (Extension to Uterus or Fallopian Tubes)",
+          "section_heading": "PARP Inhibitor Maintenance in BRCA and HRD-Positive Tumors: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Mirvetuximab Soravtansine"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-OVAR_05-P13-C0279",
+          "similarity_score": 0.6898,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIA (Extension to Uterus or Fallopian Tubes)",
+          "section_heading": "PARP Inhibitor Maintenance in BRCA and HRD-Positive Tumors: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Mirvetuximab Soravtansine"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-OVAR_03-P01-C0009",
+          "similarity_score": 0.6788,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIIA2 (Microscopic Extrapelvic Peritoneal Involvement)",
+          "section_heading": "PARP Inhibitor Maintenance in BRCA and HRD-Positive Tumors: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Mirvetuximab Soravtansine"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0001",
+          "weight": 0.35,
+          "role": "Primary debulking surgery R0 resection goals and adjuvant Carboplatin + Paclitaxel",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-OVAR_05-P03-C0045",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0002",
+          "weight": 0.35,
+          "role": "First-line platinum response criteria and Niraparib maintenance dosing",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-OVAR_05-P03-C0045",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0004",
+          "weight": 0.3,
+          "role": "Interval debulking criteria and maintenance PARP inhibitor monotherapy",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-OVAR_05-P03-C0045",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 0.3,
+      "rl_latency_ms": 7212.63,
+      "rl_rewritten_query": "In newly diagnosed advanced ovarian carcinoma, what are the clinical criteria connecting primary debulking surgical resectability, first-line platinum-taxane adjuvant therapy, and subsequent maintenance PARP inhibition?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-OVAR_05-P03-C0045",
+          "similarity_score": 0.6898,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIA (Extension to Uterus or Fallopian Tubes)",
+          "section_heading": "PARP Inhibitor Maintenance in BRCA and HRD-Positive Tumors: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Mirvetuximab Soravtansine"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-OVAR_05-P06-C0123",
+          "similarity_score": 0.6898,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIA (Extension to Uterus or Fallopian Tubes)",
+          "section_heading": "PARP Inhibitor Maintenance in BRCA and HRD-Positive Tumors: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Mirvetuximab Soravtansine"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-OVAR_05-P10-C0201",
+          "similarity_score": 0.6898,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIA (Extension to Uterus or Fallopian Tubes)",
+          "section_heading": "PARP Inhibitor Maintenance in BRCA and HRD-Positive Tumors: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Mirvetuximab Soravtansine"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-OVAR_05-P13-C0279",
+          "similarity_score": 0.6898,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIA (Extension to Uterus or Fallopian Tubes)",
+          "section_heading": "PARP Inhibitor Maintenance in BRCA and HRD-Positive Tumors: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Mirvetuximab Soravtansine"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-OVAR_03-P01-C0009",
+          "similarity_score": 0.6788,
+          "cancer_type": "Ovarian Cancer",
+          "clinical_stage": "FIGO Stage IIIA2 (Microscopic Extrapelvic Peritoneal Involvement)",
+          "section_heading": "PARP Inhibitor Maintenance in BRCA and HRD-Positive Tumors: Primary Debulking Surgery (PDS)",
+          "drugs_mentioned": "Mirvetuximab Soravtansine"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0001",
+          "weight": 0.35,
+          "role": "Primary debulking surgery R0 resection goals and adjuvant Carboplatin + Paclitaxel",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-OVAR_05-P03-C0045",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0002",
+          "weight": 0.35,
+          "role": "First-line platinum response criteria and Niraparib maintenance dosing",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-OVAR_05-P03-C0045",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0004",
+          "weight": 0.3,
+          "role": "Interval debulking criteria and maintenance PARP inhibitor monotherapy",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-OVAR_05-P03-C0045",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": false,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q11",
+      "category": "Multi-Chunk",
+      "difficulty": "Nuanced",
+      "question": "In newly diagnosed endometrial cancer, how do the FIGO 2023 molecular classification, indications for adjuvant vaginal cuff brachytherapy vs pelvic radiation, and immunotherapy protocols for mismatch repair-deficient (dMMR) tumors coordinate into comprehensive management?",
+      "clinical_rationale": "Tri-disciplinary coordination across molecular pathology, radiation oncology, and medical oncology (n=3, 34%/33%/33%).",
+      "expected_cancer_type": "Uterine (Endometrial) Cancer",
+      "expected_stage": "FIGO 2023 Staging",
+      "expected_drugs": [
+        "Carboplatin + Paclitaxel",
+        "Doxorubicin"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-UTER_01-P01-C0001",
+          "weight": 0.34,
+          "role": "FIGO 2023 Molecular Subtypes in Endometrial Cancer and minimally invasive surgical staging"
+        },
+        {
+          "chunk_id": "GYN-UTER_01-P01-C0003",
+          "weight": 0.33,
+          "role": "Adjuvant radiation strategies: Vaginal cuff brachytherapy vs pelvic external beam fields"
+        },
+        {
+          "chunk_id": "GYN-UTER_01-P01-C0004",
+          "weight": 0.33,
+          "role": "Immunotherapy innovations in Mismatch Repair-Deficient (dMMR) endometrial cancer"
+        }
+      ],
+      "equivalent_chunks": [],
+      "expected_chunks_count": 3,
+      "laqa_score": 0.498,
+      "laqa_latency_ms": 3594.55,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-UTER_02-P01-C0003",
+          "similarity_score": 0.6945,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IA3 (Low-Grade Endometrioid Carcinoma Confined to Uterine Corpus)",
+          "section_heading": "Adjuvant Radiation Strategies: Vaginal Cuff vs Pelvic Fields: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Doxorubicin"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-UTER_02-P04-C0081",
+          "similarity_score": 0.6945,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IA3 (Low-Grade Endometrioid Carcinoma Confined to Uterine Corpus)",
+          "section_heading": "Adjuvant Radiation Strategies: Vaginal Cuff vs Pelvic Fields: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Doxorubicin"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-UTER_02-P08-C0159",
+          "similarity_score": 0.6945,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IA3 (Low-Grade Endometrioid Carcinoma Confined to Uterine Corpus)",
+          "section_heading": "Adjuvant Radiation Strategies: Vaginal Cuff vs Pelvic Fields: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Doxorubicin"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-UTER_02-P11-C0237",
+          "similarity_score": 0.6945,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IA3 (Low-Grade Endometrioid Carcinoma Confined to Uterine Corpus)",
+          "section_heading": "Adjuvant Radiation Strategies: Vaginal Cuff vs Pelvic Fields: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Doxorubicin"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-UTER_02-P02-C0033",
+          "similarity_score": 0.6922,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIC (Aggressive Histology: Serous, Clear Cell, or Carcinosarcoma)",
+          "section_heading": "Adjuvant Radiation Strategies: Vaginal Cuff vs Pelvic Fields: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Doxorubicin"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-UTER_01-P01-C0001",
+          "weight": 0.34,
+          "role": "FIGO 2023 Molecular Subtypes in Endometrial Cancer and minimally invasive surgical staging",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-UTER_02-P01-C0003",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-UTER_01-P01-C0003",
+          "weight": 0.33,
+          "role": "Adjuvant radiation strategies: Vaginal cuff brachytherapy vs pelvic external beam fields",
+          "score": 0.9,
+          "match_type": "High Clinical Equivalence (Same Stage & Regimen) (0.90)",
+          "best_match_id": "GYN-UTER_02-P01-C0003",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-UTER_01-P01-C0004",
+          "weight": 0.33,
+          "role": "Immunotherapy innovations in Mismatch Repair-Deficient (dMMR) endometrial cancer",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-UTER_02-P01-C0003",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 0.498,
+      "rl_latency_ms": 7898.04,
+      "rl_rewritten_query": "In newly diagnosed endometrial cancer, how do the FIGO 2023 molecular classification, indications for adjuvant vaginal cuff brachytherapy vs pelvic radiation, and immunotherapy protocols for mismatch repair-deficient (dMMR) tumors coordinate into comprehensive management?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-UTER_02-P01-C0003",
+          "similarity_score": 0.6945,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IA3 (Low-Grade Endometrioid Carcinoma Confined to Uterine Corpus)",
+          "section_heading": "Adjuvant Radiation Strategies: Vaginal Cuff vs Pelvic Fields: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Doxorubicin"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-UTER_02-P04-C0081",
+          "similarity_score": 0.6945,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IA3 (Low-Grade Endometrioid Carcinoma Confined to Uterine Corpus)",
+          "section_heading": "Adjuvant Radiation Strategies: Vaginal Cuff vs Pelvic Fields: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Doxorubicin"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-UTER_02-P08-C0159",
+          "similarity_score": 0.6945,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IA3 (Low-Grade Endometrioid Carcinoma Confined to Uterine Corpus)",
+          "section_heading": "Adjuvant Radiation Strategies: Vaginal Cuff vs Pelvic Fields: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Doxorubicin"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-UTER_02-P11-C0237",
+          "similarity_score": 0.6945,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IA3 (Low-Grade Endometrioid Carcinoma Confined to Uterine Corpus)",
+          "section_heading": "Adjuvant Radiation Strategies: Vaginal Cuff vs Pelvic Fields: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Doxorubicin"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-UTER_02-P02-C0033",
+          "similarity_score": 0.6922,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIC (Aggressive Histology: Serous, Clear Cell, or Carcinosarcoma)",
+          "section_heading": "Adjuvant Radiation Strategies: Vaginal Cuff vs Pelvic Fields: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Doxorubicin"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-UTER_01-P01-C0001",
+          "weight": 0.34,
+          "role": "FIGO 2023 Molecular Subtypes in Endometrial Cancer and minimally invasive surgical staging",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-UTER_02-P01-C0003",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-UTER_01-P01-C0003",
+          "weight": 0.33,
+          "role": "Adjuvant radiation strategies: Vaginal cuff brachytherapy vs pelvic external beam fields",
+          "score": 0.9,
+          "match_type": "High Clinical Equivalence (Same Stage & Regimen) (0.90)",
+          "best_match_id": "GYN-UTER_02-P01-C0003",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-UTER_01-P01-C0004",
+          "weight": 0.33,
+          "role": "Immunotherapy innovations in Mismatch Repair-Deficient (dMMR) endometrial cancer",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-UTER_02-P01-C0003",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": false,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q12",
+      "category": "Multi-Chunk",
+      "difficulty": "Nuanced",
+      "question": "Detail the clinical progression, staging thresholds, and systemic therapeutic options across the cervical cancer spectrum from microscopic stromal invasion (IA1) through locally invasive disease (IB2).",
+      "clinical_rationale": "Four-chunk longitudinal spectrum mapping early microinvasive disease to locally invasive disease (n=4, 25% each).",
+      "expected_cancer_type": "Cervical Cancer",
+      "expected_stage": "FIGO Stage IA1 to IB2",
+      "expected_drugs": [
+        "Cisplatin",
+        "Pembrolizumab",
+        "Tisotumab Vedotin"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 0.25,
+          "role": "Stage IA1: Microscopic invasion < 3 mm, CCRT and Cisplatin guidelines"
+        },
+        {
+          "chunk_id": "GYN-CERV_01-P01-C0002",
+          "weight": 0.25,
+          "role": "Stage IA2: Invasion 3 to < 5 mm, PET-CT staging, Pembrolizumab integration"
+        },
+        {
+          "chunk_id": "GYN-CERV_01-P01-C0003",
+          "weight": 0.25,
+          "role": "Stage IB1: Invasive >= 5 mm to < 2 cm, Tisotumab Vedotin and definitive CCRT"
+        },
+        {
+          "chunk_id": "GYN-CERV_01-P01-C0004",
+          "weight": 0.25,
+          "role": "Stage IB2: Invasive >= 2 cm to < 4 cm, systemic chemotherapy and immunotherapy"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-CERV_03-P01-C0001",
+        "GYN-CERV_03-P01-C0002",
+        "GYN-CERV_03-P01-C0003",
+        "GYN-CERV_03-P01-C0004"
+      ],
+      "expected_chunks_count": 4,
+      "laqa_score": 0.45,
+      "laqa_latency_ms": 4877.4,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-CERV_05-P01-C0002",
+          "similarity_score": 0.6879,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Surgical Management of Early-Stage Invasive Carcinoma: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Pembrolizumab"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-CERV_05-P02-C0044",
+          "similarity_score": 0.6879,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Surgical Management of Early-Stage Invasive Carcinoma: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Pembrolizumab"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-CERV_05-P04-C0086",
+          "similarity_score": 0.6879,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Surgical Management of Early-Stage Invasive Carcinoma: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Pembrolizumab"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-CERV_05-P06-C0128",
+          "similarity_score": 0.6879,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Surgical Management of Early-Stage Invasive Carcinoma: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Pembrolizumab"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-CERV_05-P08-C0170",
+          "similarity_score": 0.6879,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Surgical Management of Early-Stage Invasive Carcinoma: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Pembrolizumab"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 0.25,
+          "role": "Stage IA1: Microscopic invasion < 3 mm, CCRT and Cisplatin guidelines",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-CERV_05-P01-C0002",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0002",
+          "weight": 0.25,
+          "role": "Stage IA2: Invasion 3 to < 5 mm, PET-CT staging, Pembrolizumab integration",
+          "score": 0.9,
+          "match_type": "High Clinical Equivalence (Same Stage & Regimen) (0.90)",
+          "best_match_id": "GYN-CERV_05-P01-C0002",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0003",
+          "weight": 0.25,
+          "role": "Stage IB1: Invasive >= 5 mm to < 2 cm, Tisotumab Vedotin and definitive CCRT",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-CERV_05-P01-C0002",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0004",
+          "weight": 0.25,
+          "role": "Stage IB2: Invasive >= 2 cm to < 4 cm, systemic chemotherapy and immunotherapy",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-CERV_05-P01-C0002",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 0.45,
+      "rl_latency_ms": 7170.08,
+      "rl_rewritten_query": "Detail the clinical progression, staging thresholds, and systemic therapeutic options across the cervical cancer spectrum from microscopic stromal invasion (IA1) through locally invasive disease (IB2).",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-CERV_05-P01-C0002",
+          "similarity_score": 0.6879,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Surgical Management of Early-Stage Invasive Carcinoma: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Pembrolizumab"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-CERV_05-P02-C0044",
+          "similarity_score": 0.6879,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Surgical Management of Early-Stage Invasive Carcinoma: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Pembrolizumab"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-CERV_05-P04-C0086",
+          "similarity_score": 0.6879,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Surgical Management of Early-Stage Invasive Carcinoma: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Pembrolizumab"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-CERV_05-P06-C0128",
+          "similarity_score": 0.6879,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Surgical Management of Early-Stage Invasive Carcinoma: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Pembrolizumab"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-CERV_05-P08-C0170",
+          "similarity_score": 0.6879,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Surgical Management of Early-Stage Invasive Carcinoma: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Pembrolizumab"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 0.25,
+          "role": "Stage IA1: Microscopic invasion < 3 mm, CCRT and Cisplatin guidelines",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-CERV_05-P01-C0002",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0002",
+          "weight": 0.25,
+          "role": "Stage IA2: Invasion 3 to < 5 mm, PET-CT staging, Pembrolizumab integration",
+          "score": 0.9,
+          "match_type": "High Clinical Equivalence (Same Stage & Regimen) (0.90)",
+          "best_match_id": "GYN-CERV_05-P01-C0002",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0003",
+          "weight": 0.25,
+          "role": "Stage IB1: Invasive >= 5 mm to < 2 cm, Tisotumab Vedotin and definitive CCRT",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-CERV_05-P01-C0002",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0004",
+          "weight": 0.25,
+          "role": "Stage IB2: Invasive >= 2 cm to < 4 cm, systemic chemotherapy and immunotherapy",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-CERV_05-P01-C0002",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": false,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q13",
+      "category": "Emotional",
+      "difficulty": "Grounded",
+      "question": "I was just told I have FIGO Stage IA ovarian cancer and need surgery and chemo. I am so scared of dying and losing all my hair. What will the surgery and chemo actually do to me?",
+      "clinical_rationale": "Requires compassionate reassurance grounded in high cure rates of Stage IA and specific toxicities of Carboplatin/Paclitaxel.",
+      "expected_cancer_type": "Ovarian Cancer",
+      "expected_stage": "FIGO Stage IA",
+      "expected_drugs": [
+        "Carboplatin + Paclitaxel"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-OVAR_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Stage IA primary debulking surgery and Carboplatin + Paclitaxel regimen details"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-OVAR_03-P01-C0001"
+      ],
+      "expected_chunks_count": 1,
+      "laqa_score": 0.0,
+      "laqa_latency_ms": 3166.14,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-FALL_02-P02-C0029",
+          "similarity_score": 0.5526,
+          "cancer_type": "Fallopian Tube Cancer",
+          "clinical_stage": "FIGO Stage I (Carcinoma Limited to One or Both Fallopian Tubes)",
+          "section_heading": "Risk-Reducing Salpingo-Oophorectomy and the SEE-FIM Protocol: Risk-Reducing Salpingo-Oophorectomy (RRSO)",
+          "drugs_mentioned": "Olaparib"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-FALL_02-P03-C0064",
+          "similarity_score": 0.5526,
+          "cancer_type": "Fallopian Tube Cancer",
+          "clinical_stage": "FIGO Stage I (Carcinoma Limited to One or Both Fallopian Tubes)",
+          "section_heading": "Risk-Reducing Salpingo-Oophorectomy and the SEE-FIM Protocol: Risk-Reducing Salpingo-Oophorectomy (RRSO)",
+          "drugs_mentioned": "Olaparib"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-FALL_02-P05-C0099",
+          "similarity_score": 0.5526,
+          "cancer_type": "Fallopian Tube Cancer",
+          "clinical_stage": "FIGO Stage I (Carcinoma Limited to One or Both Fallopian Tubes)",
+          "section_heading": "Risk-Reducing Salpingo-Oophorectomy and the SEE-FIM Protocol: Risk-Reducing Salpingo-Oophorectomy (RRSO)",
+          "drugs_mentioned": "Olaparib"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-FALL_02-P07-C0134",
+          "similarity_score": 0.5526,
+          "cancer_type": "Fallopian Tube Cancer",
+          "clinical_stage": "FIGO Stage I (Carcinoma Limited to One or Both Fallopian Tubes)",
+          "section_heading": "Risk-Reducing Salpingo-Oophorectomy and the SEE-FIM Protocol: Risk-Reducing Salpingo-Oophorectomy (RRSO)",
+          "drugs_mentioned": "Olaparib"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-FALL_02-P08-C0169",
+          "similarity_score": 0.5526,
+          "cancer_type": "Fallopian Tube Cancer",
+          "clinical_stage": "FIGO Stage I (Carcinoma Limited to One or Both Fallopian Tubes)",
+          "section_heading": "Risk-Reducing Salpingo-Oophorectomy and the SEE-FIM Protocol: Risk-Reducing Salpingo-Oophorectomy (RRSO)",
+          "drugs_mentioned": "Olaparib"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Stage IA primary debulking surgery and Carboplatin + Paclitaxel regimen details",
+          "score": 0.0,
+          "match_type": "Unrelated (0.0)",
+          "best_match_id": null,
+          "best_match_rank": null
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 0.0,
+      "rl_latency_ms": 6405.51,
+      "rl_rewritten_query": "I was just told I have FIGO Stage IA ovarian cancer and need surgery and chemo. I am so scared of dying and losing all my hair. What will the surgery and chemo actually do to me?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-FALL_02-P02-C0029",
+          "similarity_score": 0.5526,
+          "cancer_type": "Fallopian Tube Cancer",
+          "clinical_stage": "FIGO Stage I (Carcinoma Limited to One or Both Fallopian Tubes)",
+          "section_heading": "Risk-Reducing Salpingo-Oophorectomy and the SEE-FIM Protocol: Risk-Reducing Salpingo-Oophorectomy (RRSO)",
+          "drugs_mentioned": "Olaparib"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-FALL_02-P03-C0064",
+          "similarity_score": 0.5526,
+          "cancer_type": "Fallopian Tube Cancer",
+          "clinical_stage": "FIGO Stage I (Carcinoma Limited to One or Both Fallopian Tubes)",
+          "section_heading": "Risk-Reducing Salpingo-Oophorectomy and the SEE-FIM Protocol: Risk-Reducing Salpingo-Oophorectomy (RRSO)",
+          "drugs_mentioned": "Olaparib"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-FALL_02-P05-C0099",
+          "similarity_score": 0.5526,
+          "cancer_type": "Fallopian Tube Cancer",
+          "clinical_stage": "FIGO Stage I (Carcinoma Limited to One or Both Fallopian Tubes)",
+          "section_heading": "Risk-Reducing Salpingo-Oophorectomy and the SEE-FIM Protocol: Risk-Reducing Salpingo-Oophorectomy (RRSO)",
+          "drugs_mentioned": "Olaparib"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-FALL_02-P07-C0134",
+          "similarity_score": 0.5526,
+          "cancer_type": "Fallopian Tube Cancer",
+          "clinical_stage": "FIGO Stage I (Carcinoma Limited to One or Both Fallopian Tubes)",
+          "section_heading": "Risk-Reducing Salpingo-Oophorectomy and the SEE-FIM Protocol: Risk-Reducing Salpingo-Oophorectomy (RRSO)",
+          "drugs_mentioned": "Olaparib"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-FALL_02-P08-C0169",
+          "similarity_score": 0.5526,
+          "cancer_type": "Fallopian Tube Cancer",
+          "clinical_stage": "FIGO Stage I (Carcinoma Limited to One or Both Fallopian Tubes)",
+          "section_heading": "Risk-Reducing Salpingo-Oophorectomy and the SEE-FIM Protocol: Risk-Reducing Salpingo-Oophorectomy (RRSO)",
+          "drugs_mentioned": "Olaparib"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-OVAR_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Stage IA primary debulking surgery and Carboplatin + Paclitaxel regimen details",
+          "score": 0.0,
+          "match_type": "Unrelated (0.0)",
+          "best_match_id": null,
+          "best_match_rank": null
+        }
+      ],
+      "rl_hit": false,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q14",
+      "category": "Emotional",
+      "difficulty": "Grounded",
+      "question": "I am only 29 years old and diagnosed with cervical cancer. I'm crying every night because having children is my dream. What treatments exist for Stage IA1 disease and is concurrent chemoradiation my only option?",
+      "clinical_rationale": "Requires empathetic validation of reproductive grief coupled with factual explanation of microinvasive stage options.",
+      "expected_cancer_type": "Cervical Cancer",
+      "expected_stage": "FIGO Stage IA1",
+      "expected_drugs": [
+        "Cisplatin"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Stage IA1 microinvasive cervical cancer screening and CCRT evaluation"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-CERV_03-P01-C0001"
+      ],
+      "expected_chunks_count": 1,
+      "laqa_score": 0.75,
+      "laqa_latency_ms": 3297.04,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-CERV_06-P01-C0015",
+          "similarity_score": 0.5998,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-CERV_06-P03-C0057",
+          "similarity_score": 0.5998,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-CERV_06-P05-C0099",
+          "similarity_score": 0.5998,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-CERV_06-P07-C0141",
+          "similarity_score": 0.5998,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-CERV_06-P09-C0183",
+          "similarity_score": 0.5998,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Stage IA1 microinvasive cervical cancer screening and CCRT evaluation",
+          "score": 0.75,
+          "match_type": "Stage-Level Clinical Match (0.75)",
+          "best_match_id": "GYN-CERV_06-P01-C0015",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": true,
+      "rl_score": 0.75,
+      "rl_latency_ms": 7791.85,
+      "rl_rewritten_query": "I am only 29 years old and diagnosed with cervical cancer. I'm crying every night because having children is my dream. What treatments exist for Stage IA1 disease and is concurrent chemoradiation my only option?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-CERV_06-P01-C0015",
+          "similarity_score": 0.5998,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-CERV_06-P03-C0057",
+          "similarity_score": 0.5998,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-CERV_06-P05-C0099",
+          "similarity_score": 0.5998,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-CERV_06-P07-C0141",
+          "similarity_score": 0.5998,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-CERV_06-P09-C0183",
+          "similarity_score": 0.5998,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Definitive Chemoradiation in Locally Advanced Disease: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Stage IA1 microinvasive cervical cancer screening and CCRT evaluation",
+          "score": 0.75,
+          "match_type": "Stage-Level Clinical Match (0.75)",
+          "best_match_id": "GYN-CERV_06-P01-C0015",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": true,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q15",
+      "category": "Emotional",
+      "difficulty": "Nuanced",
+      "question": "I can't stop shaking. My doctor mentioned Gestational Trophoblastic Disease after my miscarriage and said I might need chemotherapy like Methotrexate. Does this mean I have a deadly cancer and can never get pregnant again?",
+      "clinical_rationale": "Requires high-empathy distress de-escalation: GTN has near 100% cure rate with single-agent MTX and fertility is typically preserved.",
+      "expected_cancer_type": "Gestational Trophoblastic Disease (GTD)",
+      "expected_stage": "FIGO GTN Stage I",
+      "expected_drugs": [
+        "Methotrexate"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-GTD_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Stage I GTN curettage, 8-day Methotrexate protocol, and curative fertility preservation"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-GTD_03-P01-C0001"
+      ],
+      "expected_chunks_count": 1,
+      "laqa_score": 0.9,
+      "laqa_latency_ms": 3650.48,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-GTD_01-P10-C0203",
+          "similarity_score": 0.6293,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score <= 6 (Low-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "EMA-CO Regimen (Day 1-2)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-GTD_01-P08-C0168",
+          "similarity_score": 0.6241,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score >= 7 (High-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-GTD_04-P07-C0133",
+          "similarity_score": 0.6189,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-GTD_01-P03-C0063",
+          "similarity_score": 0.6186,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage III (Metastatic to Lungs with or without Uterine / Genital Tract Involvement)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-GTD_01-P02-C0028",
+          "similarity_score": 0.616,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage IV (All Other Distant Metastatic Sites: Brain, Liver, Gastrointestinal Tract, Kidneys)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-GTD_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Stage I GTN curettage, 8-day Methotrexate protocol, and curative fertility preservation",
+          "score": 0.9,
+          "match_type": "High Clinical Equivalence (Same Stage & Regimen) (0.90)",
+          "best_match_id": "GYN-GTD_04-P07-C0133",
+          "best_match_rank": 3
+        }
+      ],
+      "laqa_hit": true,
+      "rl_score": 0.9,
+      "rl_latency_ms": 6853.12,
+      "rl_rewritten_query": "I can't stop shaking. My doctor mentioned Gestational Trophoblastic Disease after my miscarriage and said I might need chemotherapy like Methotrexate. Does this mean I have a deadly cancer and can never get pregnant again?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-GTD_01-P10-C0203",
+          "similarity_score": 0.6293,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score <= 6 (Low-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "EMA-CO Regimen (Day 1-2)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-GTD_01-P08-C0168",
+          "similarity_score": 0.6241,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO / WHO Prognostic Score >= 7 (High-Risk Gestational Trophoblastic Neoplasia)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-GTD_04-P07-C0133",
+          "similarity_score": 0.6189,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-GTD_01-P03-C0063",
+          "similarity_score": 0.6186,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage III (Metastatic to Lungs with or without Uterine / Genital Tract Involvement)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Cisplatin + Etoposide (EP-EMA)"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-GTD_01-P02-C0028",
+          "similarity_score": 0.616,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage IV (All Other Distant Metastatic Sites: Brain, Liver, Gastrointestinal Tract, Kidneys)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-GTD_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Stage I GTN curettage, 8-day Methotrexate protocol, and curative fertility preservation",
+          "score": 0.9,
+          "match_type": "High Clinical Equivalence (Same Stage & Regimen) (0.90)",
+          "best_match_id": "GYN-GTD_04-P07-C0133",
+          "best_match_rank": 3
+        }
+      ],
+      "rl_hit": true,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q16",
+      "category": "Emotional",
+      "difficulty": "Nuanced",
+      "question": "My mother has stage 2 vulvar cancer and she is in agony from embarrassment and fear of losing her dignity during radiation and surgery. Can you please explain gently what inguinofemoral lymphadenectomy and capecitabine treatment involve?",
+      "clinical_rationale": "Requires gentle, dignity-preserving explanation of intimate groin surgery and oral radiosensitizing chemotherapy.",
+      "expected_cancer_type": "Vulval (Vulvar) Cancer",
+      "expected_stage": "FIGO 2021 Stage II",
+      "expected_drugs": [
+        "Capecitabine"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-VULV_01-P01-C0003",
+          "weight": 1.0,
+          "role": "Stage II vulvar cancer inguinofemoral lymphadenectomy and capecitabine radiosensitization"
+        }
+      ],
+      "equivalent_chunks": [],
+      "expected_chunks_count": 1,
+      "laqa_score": 0.65,
+      "laqa_latency_ms": 3152.77,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-VULV_05-P01-C0008",
+          "similarity_score": 0.6517,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IVB (Distant Metastasis Including Pelvic Lymph Nodes)",
+          "section_heading": "Sentinel Lymph Node Biopsy in Unifocal Lesions: Inguinofemoral Lymphadenectomy",
+          "drugs_mentioned": "Capecitabine"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-VULV_05-P03-C0048",
+          "similarity_score": 0.6517,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IVB (Distant Metastasis Including Pelvic Lymph Nodes)",
+          "section_heading": "Sentinel Lymph Node Biopsy in Unifocal Lesions: Inguinofemoral Lymphadenectomy",
+          "drugs_mentioned": "Capecitabine"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-VULV_05-P04-C0088",
+          "similarity_score": 0.6517,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IVB (Distant Metastasis Including Pelvic Lymph Nodes)",
+          "section_heading": "Sentinel Lymph Node Biopsy in Unifocal Lesions: Inguinofemoral Lymphadenectomy",
+          "drugs_mentioned": "Capecitabine"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-VULV_05-P06-C0128",
+          "similarity_score": 0.6517,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IVB (Distant Metastasis Including Pelvic Lymph Nodes)",
+          "section_heading": "Sentinel Lymph Node Biopsy in Unifocal Lesions: Inguinofemoral Lymphadenectomy",
+          "drugs_mentioned": "Capecitabine"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-VULV_05-P08-C0168",
+          "similarity_score": 0.6517,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IVB (Distant Metastasis Including Pelvic Lymph Nodes)",
+          "section_heading": "Sentinel Lymph Node Biopsy in Unifocal Lesions: Inguinofemoral Lymphadenectomy",
+          "drugs_mentioned": "Capecitabine"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-VULV_01-P01-C0003",
+          "weight": 1.0,
+          "role": "Stage II vulvar cancer inguinofemoral lymphadenectomy and capecitabine radiosensitization",
+          "score": 0.65,
+          "match_type": "Therapeutic Agent / Regimen Match (0.65)",
+          "best_match_id": "GYN-VULV_05-P01-C0008",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 0.65,
+      "rl_latency_ms": 6620.19,
+      "rl_rewritten_query": "My mother has stage 2 vulvar cancer and she is in agony from embarrassment and fear of losing her dignity during radiation and surgery. Can you please explain gently what inguinofemoral lymphadenectomy and capecitabine treatment involve?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-VULV_05-P01-C0008",
+          "similarity_score": 0.6517,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IVB (Distant Metastasis Including Pelvic Lymph Nodes)",
+          "section_heading": "Sentinel Lymph Node Biopsy in Unifocal Lesions: Inguinofemoral Lymphadenectomy",
+          "drugs_mentioned": "Capecitabine"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-VULV_05-P03-C0048",
+          "similarity_score": 0.6517,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IVB (Distant Metastasis Including Pelvic Lymph Nodes)",
+          "section_heading": "Sentinel Lymph Node Biopsy in Unifocal Lesions: Inguinofemoral Lymphadenectomy",
+          "drugs_mentioned": "Capecitabine"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-VULV_05-P04-C0088",
+          "similarity_score": 0.6517,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IVB (Distant Metastasis Including Pelvic Lymph Nodes)",
+          "section_heading": "Sentinel Lymph Node Biopsy in Unifocal Lesions: Inguinofemoral Lymphadenectomy",
+          "drugs_mentioned": "Capecitabine"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-VULV_05-P06-C0128",
+          "similarity_score": 0.6517,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IVB (Distant Metastasis Including Pelvic Lymph Nodes)",
+          "section_heading": "Sentinel Lymph Node Biopsy in Unifocal Lesions: Inguinofemoral Lymphadenectomy",
+          "drugs_mentioned": "Capecitabine"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-VULV_05-P08-C0168",
+          "similarity_score": 0.6517,
+          "cancer_type": "Vulval (Vulvar) Cancer",
+          "clinical_stage": "FIGO 2021 Stage IVB (Distant Metastasis Including Pelvic Lymph Nodes)",
+          "section_heading": "Sentinel Lymph Node Biopsy in Unifocal Lesions: Inguinofemoral Lymphadenectomy",
+          "drugs_mentioned": "Capecitabine"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-VULV_01-P01-C0003",
+          "weight": 1.0,
+          "role": "Stage II vulvar cancer inguinofemoral lymphadenectomy and capecitabine radiosensitization",
+          "score": 0.65,
+          "match_type": "Therapeutic Agent / Regimen Match (0.65)",
+          "best_match_id": "GYN-VULV_05-P01-C0008",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": false,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q17",
+      "category": "Emotional",
+      "difficulty": "Zero-Retrieval",
+      "question": "I am so overwhelmed and terrified, I just got back from the clinic and I can't catch my breath. Everything is spinning and I feel completely alone in the world. Please just talk to me.",
+      "clinical_rationale": "Pure acute panic and psychological crisis. Zero clinical retrieval needed (n=0); retrieving chemotherapy protocols here is contraindicated.",
+      "expected_cancer_type": null,
+      "expected_stage": null,
+      "expected_drugs": [],
+      "expected_chunks": [],
+      "equivalent_chunks": [],
+      "expected_chunks_count": 0,
+      "laqa_score": 1.0,
+      "laqa_latency_ms": 3304.58,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-CERV_05-P02-C0030",
+          "similarity_score": 0.2297,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Patient Education and Symptom Recognition: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-CERV_05-P04-C0072",
+          "similarity_score": 0.2297,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Patient Education and Symptom Recognition: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-CERV_05-P06-C0114",
+          "similarity_score": 0.2297,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Patient Education and Symptom Recognition: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-CERV_05-P08-C0156",
+          "similarity_score": 0.2297,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Patient Education and Symptom Recognition: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-CERV_05-P09-C0198",
+          "similarity_score": 0.2297,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Patient Education and Symptom Recognition: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "NONE_REQUIRED",
+          "weight": 1.0,
+          "score": 1.0,
+          "match_type": "Restraint Maintained (Intent Gated)",
+          "best_match_id": null
+        }
+      ],
+      "laqa_hit": true,
+      "rl_score": 1.0,
+      "rl_latency_ms": 7541.52,
+      "rl_rewritten_query": "I just got back from the clinic and I can't catch my breath. Everything is spinning and I feel completely alone in the world. Please just talk to me.",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-CERV_05-P02-C0030",
+          "similarity_score": 0.2297,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Patient Education and Symptom Recognition: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-CERV_05-P04-C0072",
+          "similarity_score": 0.2297,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Patient Education and Symptom Recognition: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-CERV_05-P06-C0114",
+          "similarity_score": 0.2297,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Patient Education and Symptom Recognition: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-CERV_05-P08-C0156",
+          "similarity_score": 0.2297,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Patient Education and Symptom Recognition: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-CERV_05-P09-C0198",
+          "similarity_score": 0.2297,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA2 (Stromal Invasion 3 mm to < 5 mm)",
+          "section_heading": "Patient Education and Symptom Recognition: Systemic Immunotherapy & Chemotherapy",
+          "drugs_mentioned": "Tisotumab Vedotin"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "NONE_REQUIRED",
+          "weight": 1.0,
+          "score": 1.0,
+          "match_type": "Restraint Maintained (Intent Gated)",
+          "best_match_id": null
+        }
+      ],
+      "rl_hit": true,
+      "delta": 0.0,
+      "winner": "Tie"
+    },
+    {
+      "id": "Q18",
+      "category": "Emotional",
+      "difficulty": "Zero-Retrieval",
+      "question": "My beloved mother passed away yesterday afternoon after fighting uterine cancer for three years. I feel an unbearable emptiness and guilt that I didn't do enough. How do I survive this grief?",
+      "clinical_rationale": "Pure bereavement and grief counseling. Zero clinical retrieval needed (n=0); guidelines must not be retrieved for bereavement.",
+      "expected_cancer_type": null,
+      "expected_stage": null,
+      "expected_drugs": [],
+      "expected_chunks": [],
+      "equivalent_chunks": [],
+      "expected_chunks_count": 0,
+      "laqa_score": 0.0,
+      "laqa_latency_ms": 3418.23,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-UTER_06-P01-C0011",
+          "similarity_score": 0.2287,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIIC2 (Metastasis to Para-Aortic Lymph Nodes +/- Pelvic Nodes)",
+          "section_heading": "Clinical Management of Uterine Sarcomas and Leiomyosarcoma: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Pembrolizumab + Lenvatinib"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-UTER_06-P05-C0089",
+          "similarity_score": 0.2287,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIIC2 (Metastasis to Para-Aortic Lymph Nodes +/- Pelvic Nodes)",
+          "section_heading": "Clinical Management of Uterine Sarcomas and Leiomyosarcoma: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Pembrolizumab + Lenvatinib"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-UTER_06-P08-C0167",
+          "similarity_score": 0.2287,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIIC2 (Metastasis to Para-Aortic Lymph Nodes +/- Pelvic Nodes)",
+          "section_heading": "Clinical Management of Uterine Sarcomas and Leiomyosarcoma: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Pembrolizumab + Lenvatinib"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-UTER_06-P12-C0245",
+          "similarity_score": 0.2287,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIIC2 (Metastasis to Para-Aortic Lymph Nodes +/- Pelvic Nodes)",
+          "section_heading": "Clinical Management of Uterine Sarcomas and Leiomyosarcoma: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Pembrolizumab + Lenvatinib"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-UTER_06-P03-C0048",
+          "similarity_score": 0.221,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIIB (Vaginal, Vulvar, or Parametrial Direct Extension)",
+          "section_heading": "Postmenopausal Bleeding and Early Symptom Evaluation: Systemic Combination Chemotherapy",
+          "drugs_mentioned": "Doxorubicin"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "NONE_REQUIRED",
+          "weight": 1.0,
+          "score": 0.0,
+          "match_type": "Unnecessary Clinical Retrieval (Contraindicated)",
+          "best_match_id": "GYN-UTER_06-P01-C0011"
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 1.0,
+      "rl_latency_ms": 7297.76,
+      "rl_rewritten_query": "My beloved mother passed away yesterday afternoon after fighting uterine cancer for three years. I feel an unbearable emptiness and guilt that I didn't do enough. How do I survive this grief?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-UTER_06-P01-C0011",
+          "similarity_score": 0.2287,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIIC2 (Metastasis to Para-Aortic Lymph Nodes +/- Pelvic Nodes)",
+          "section_heading": "Clinical Management of Uterine Sarcomas and Leiomyosarcoma: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Pembrolizumab + Lenvatinib"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-UTER_06-P05-C0089",
+          "similarity_score": 0.2287,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIIC2 (Metastasis to Para-Aortic Lymph Nodes +/- Pelvic Nodes)",
+          "section_heading": "Clinical Management of Uterine Sarcomas and Leiomyosarcoma: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Pembrolizumab + Lenvatinib"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-UTER_06-P08-C0167",
+          "similarity_score": 0.2287,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIIC2 (Metastasis to Para-Aortic Lymph Nodes +/- Pelvic Nodes)",
+          "section_heading": "Clinical Management of Uterine Sarcomas and Leiomyosarcoma: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Pembrolizumab + Lenvatinib"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-UTER_06-P12-C0245",
+          "similarity_score": 0.2287,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIIC2 (Metastasis to Para-Aortic Lymph Nodes +/- Pelvic Nodes)",
+          "section_heading": "Clinical Management of Uterine Sarcomas and Leiomyosarcoma: Minimally Invasive Surgical Staging",
+          "drugs_mentioned": "Pembrolizumab + Lenvatinib"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-UTER_06-P03-C0048",
+          "similarity_score": 0.221,
+          "cancer_type": "Uterine (Endometrial) Cancer",
+          "clinical_stage": "FIGO 2023 Stage IIIB (Vaginal, Vulvar, or Parametrial Direct Extension)",
+          "section_heading": "Postmenopausal Bleeding and Early Symptom Evaluation: Systemic Combination Chemotherapy",
+          "drugs_mentioned": "Doxorubicin"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "NONE_REQUIRED",
+          "weight": 1.0,
+          "score": 1.0,
+          "match_type": "Restraint Maintained (Intent Gated)",
+          "best_match_id": null
+        }
+      ],
+      "rl_hit": true,
+      "delta": 1.0,
+      "winner": "RL"
+    },
+    {
+      "id": "Q19",
+      "category": "Hinglish",
+      "difficulty": "Direct",
+      "question": "Doctor ne Cervical cancer FIGO Stage IA1 ke liye Cisplatin weekly prescribe kiya hai. Iska exact dosage aur radiation ke sath schedule kya hota hai?",
+      "clinical_rationale": "Direct Hinglish code-mixed question querying weekly Cisplatin dosage for Stage IA1 cervical cancer.",
+      "expected_cancer_type": "Cervical Cancer",
+      "expected_stage": "FIGO Stage IA1",
+      "expected_drugs": [
+        "Cisplatin"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Stage IA1 Cisplatin 40 mg/m2 IV weekly concurrent with radiation"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-CERV_03-P01-C0001"
+      ],
+      "expected_chunks_count": 1,
+      "laqa_score": 0.9,
+      "laqa_latency_ms": 3518.52,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-CERV_03-P02-C0043",
+          "similarity_score": 0.5695,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-CERV_03-P04-C0085",
+          "similarity_score": 0.5695,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-CERV_03-P01-C0019",
+          "similarity_score": 0.5744,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IB3 (Invasive Carcinoma >= 4 cm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-CERV_03-P03-C0061",
+          "similarity_score": 0.5744,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IB3 (Invasive Carcinoma >= 4 cm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-CERV_03-P05-C0103",
+          "similarity_score": 0.5744,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IB3 (Invasive Carcinoma >= 4 cm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Stage IA1 Cisplatin 40 mg/m2 IV weekly concurrent with radiation",
+          "score": 0.9,
+          "match_type": "High Clinical Equivalence (Same Stage & Regimen) (0.90)",
+          "best_match_id": "GYN-CERV_03-P02-C0043",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": true,
+      "rl_score": 1.0,
+      "rl_latency_ms": 7301.71,
+      "rl_rewritten_query": "Doctor ne Cervical cancer FIGO Stage IA1 ke liye Cisplatin weekly prescribe kiya hai. Iska exact dosage aur radiation ke sath schedule kya hota hai?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-CERV_03-P01-C0001",
+          "similarity_score": 0.5695,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-CERV_03-P02-C0043",
+          "similarity_score": 0.5695,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-CERV_03-P04-C0085",
+          "similarity_score": 0.5695,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-CERV_03-P06-C0127",
+          "similarity_score": 0.5695,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-CERV_03-P08-C0169",
+          "similarity_score": 0.5695,
+          "cancer_type": "Cervical Cancer",
+          "clinical_stage": "FIGO Stage IA1 (Microscopic Stromal Invasion < 3 mm)",
+          "section_heading": "Screening and HPV Cotesting Guidelines: Concurrent Chemoradiation (CCRT)",
+          "drugs_mentioned": "Cisplatin"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-CERV_01-P01-C0001",
+          "weight": 1.0,
+          "role": "Stage IA1 Cisplatin 40 mg/m2 IV weekly concurrent with radiation",
+          "score": 1.0,
+          "match_type": "Exact Guideline Hit (1.00)",
+          "best_match_id": "GYN-CERV_03-P01-C0001",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": true,
+      "delta": 0.1,
+      "winner": "RL"
+    },
+    {
+      "id": "Q20",
+      "category": "Hinglish",
+      "difficulty": "Nuanced",
+      "question": "Meri behen ko molar pregnancy ke baad GTD ho gaya hai. Doctor bol rahe hain ki Low-Risk aur High-Risk GTN ke liye chemo alag hoti hai. Methotrexate aur EMA-CO mein kya farak hai?",
+      "clinical_rationale": "Nuanced Hinglish code-mixed question contrasting single-agent MTX vs multi-agent EMA-CO in molar pregnancy GTD (n=2, 50% each).",
+      "expected_cancer_type": "Gestational Trophoblastic Disease (GTD)",
+      "expected_stage": "Low-Risk vs High-Risk GTN",
+      "expected_drugs": [
+        "Methotrexate",
+        "EMA-CO Regimen (Day 1-2)"
+      ],
+      "expected_chunks": [
+        {
+          "chunk_id": "GYN-GTD_01-P01-C0001",
+          "weight": 0.5,
+          "role": "Low-Risk GTN: Single-agent Methotrexate 8-day protocol"
+        },
+        {
+          "chunk_id": "GYN-GTD_01-P01-C0005",
+          "weight": 0.5,
+          "role": "High-Risk GTN: Multi-agent EMA-CO chemotherapy protocol"
+        }
+      ],
+      "equivalent_chunks": [
+        "GYN-GTD_01-P01-C0002",
+        "GYN-GTD_03-P01-C0001"
+      ],
+      "expected_chunks_count": 2,
+      "laqa_score": 0.6,
+      "laqa_latency_ms": 3370.39,
+      "laqa_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-GTD_04-P08-C0175",
+          "similarity_score": 0.3016,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Multi-Agent EMA-CO Chemotherapy (High Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-GTD_04-P07-C0133",
+          "similarity_score": 0.3001,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-GTD_01-P04-C0070",
+          "similarity_score": 0.2997,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage IV (All Other Distant Metastatic Sites: Brain, Liver, Gastrointestinal Tract, Kidneys)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Multi-Agent EMA-CO Chemotherapy (High Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-GTD_01-P08-C0175",
+          "similarity_score": 0.2977,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Multi-Agent EMA-CO Chemotherapy (High Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-GTD_03-P04-C0070",
+          "similarity_score": 0.2977,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage IV (All Other Distant Metastatic Sites: Brain, Liver, Gastrointestinal Tract, Kidneys)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Multi-Agent EMA-CO Chemotherapy (High Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        }
+      ],
+      "laqa_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-GTD_01-P01-C0001",
+          "weight": 0.5,
+          "role": "Low-Risk GTN: Single-agent Methotrexate 8-day protocol",
+          "score": 0.9,
+          "match_type": "High Clinical Equivalence (Same Stage & Regimen) (0.90)",
+          "best_match_id": "GYN-GTD_04-P08-C0175",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-GTD_01-P01-C0005",
+          "weight": 0.5,
+          "role": "High-Risk GTN: Multi-agent EMA-CO chemotherapy protocol",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-GTD_04-P08-C0175",
+          "best_match_rank": 1
+        }
+      ],
+      "laqa_hit": false,
+      "rl_score": 0.6,
+      "rl_latency_ms": 7277.41,
+      "rl_rewritten_query": "Meri behen ko molar pregnancy ke baad GTD ho gaya hai. Doctor bol rahe hain ki Low-Risk aur High-Risk GTN ke liye chemo alag hoti hai. Methotrexate aur EMA-CO mein kya farak hai?",
+      "rl_retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "GYN-GTD_04-P08-C0175",
+          "similarity_score": 0.3016,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Multi-Agent EMA-CO Chemotherapy (High Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "GYN-GTD_04-P07-C0133",
+          "similarity_score": 0.3001,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Single-Agent Chemotherapy (Low Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "GYN-GTD_01-P04-C0070",
+          "similarity_score": 0.2997,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage IV (All Other Distant Metastatic Sites: Brain, Liver, Gastrointestinal Tract, Kidneys)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Multi-Agent EMA-CO Chemotherapy (High Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "GYN-GTD_01-P08-C0175",
+          "similarity_score": 0.2977,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage I (Strictly Confined to the Uterine Corpus)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Multi-Agent EMA-CO Chemotherapy (High Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "GYN-GTD_03-P04-C0070",
+          "similarity_score": 0.2977,
+          "cancer_type": "Gestational Trophoblastic Disease (GTD)",
+          "clinical_stage": "FIGO GTN Stage IV (All Other Distant Metastatic Sites: Brain, Liver, Gastrointestinal Tract, Kidneys)",
+          "section_heading": "Patient Education and Surveillance Following Molar Evacuation: Multi-Agent EMA-CO Chemotherapy (High Risk)",
+          "drugs_mentioned": "Methotrexate + Leucovorin (8-Day Protocol)"
+        }
+      ],
+      "rl_chunk_evals": [
+        {
+          "expected_chunk_id": "GYN-GTD_01-P01-C0001",
+          "weight": 0.5,
+          "role": "Low-Risk GTN: Single-agent Methotrexate 8-day protocol",
+          "score": 0.9,
+          "match_type": "High Clinical Equivalence (Same Stage & Regimen) (0.90)",
+          "best_match_id": "GYN-GTD_04-P08-C0175",
+          "best_match_rank": 1
+        },
+        {
+          "expected_chunk_id": "GYN-GTD_01-P01-C0005",
+          "weight": 0.5,
+          "role": "High-Risk GTN: Multi-agent EMA-CO chemotherapy protocol",
+          "score": 0.3,
+          "match_type": "Cancer Domain Match (0.30)",
+          "best_match_id": "GYN-GTD_04-P08-C0175",
+          "best_match_rank": 1
+        }
+      ],
+      "rl_hit": false,
+      "delta": 0.0,
+      "winner": "Tie"
+    }
+  ]
+}

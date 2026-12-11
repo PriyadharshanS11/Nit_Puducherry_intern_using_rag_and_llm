@@ -1,40 +1,114 @@
-
-# Python cache files
+# Python bytecode and build artifacts
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
 
 # Virtual environments
 venv/
 .venv/
 env/
+ENV/
+.conda/
+
+# Testing, coverage, and linter caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+nosetests.xml
+*.cover
 
 # Environment variables and secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
-# ChromaDB database
+# Vector databases and local SQLite stores
 03_ChromaDB_Vector_Database/
 chroma_db/
+*.sqlite
+*.sqlite3
+*.db
 
-# Generated data and temporary files
-*.log
-*.tmp
-temp/
-tmp/
+# ML / RL checkpoints and experiment tracking
+checkpoints/
+models/
+runs/
+wandb/
+mlruns/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Node / Frontend (React + Vite)
+node_modules/
+frontend/dist/
+frontend/.vite/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
 # Jupyter Notebook
 .ipynb_checkpoints/
 
-# IDE settings
+# Scratch and generated agent/diagram artifacts
+scratch/
+.archify/
+graphify-out/
+
+# Generated data, logs, and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+temp/
+tmp/
+
+# IDE and editor settings
 .idea/
 .vscode/
+*.sublime-workspace
+*.sublime-project
 
 # OS files
 .DS_Store
 Thumbs.db
+ehthumbs.db
+desktop.ini
+Desktop.ini
 
 # Large archives
 *.zip
 *.rar
+*.7z
+*.tar.gz

@@ -1,0 +1,26 @@
+{
+  "llm": {
+    "active_provider": "gemini",
+    "providers": {
+      "gemini": {
+        "api_key": "",
+        "model": "gemini-1.5-flash",
+        "temperature": 0.2
+      },
+      "openai": {
+        "api_key": "",
+        "model": "gpt-4o-mini",
+        "temperature": 0.2
+      },
+      "claude": {
+        "api_key": "",
+        "model": "claude-3-5-haiku-20241022",
+        "temperature": 0.2
+      }
+    }
+  },
+  "retrieval": {
+    "default_mode": "rl",
+    "default_k": 5
+  }
+}
