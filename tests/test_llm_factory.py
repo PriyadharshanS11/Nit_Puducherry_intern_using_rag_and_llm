@@ -1,5 +1,5 @@
 import unittest
-from src.llm import LLMFactory, MissingAPIKeyError, GeminiProvider
+from Pipeline.llm import LLMFactory, MissingAPIKeyError, GeminiProvider
 
 class TestLLMFactory(unittest.TestCase):
     def test_factory_returns_gemini_provider(self):

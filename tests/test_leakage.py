@@ -1,5 +1,5 @@
 import unittest
-from src.data.generate_synthetic import partition_documents
+from scripts.rewrite.generate_synthetic import partition_documents
 
 class TestSplitLeakage(unittest.TestCase):
     def test_zero_document_overlap_between_splits(self):

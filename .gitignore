@@ -49,6 +49,7 @@ nosetests.xml
 *.key
 
 # Vector databases and local SQLite stores
+Pipeline/embedding/chroma_db/
 03_ChromaDB_Vector_Database/
 chroma_db/
 *.sqlite

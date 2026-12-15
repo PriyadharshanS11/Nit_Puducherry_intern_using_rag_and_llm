@@ -4,15 +4,12 @@ import ChatWindow from './components/ChatWindow';
 import SettingsTray from './components/SettingsTray';
 import ChunksDrawer from './components/ChunksDrawer';
 import ApiKeyModal from './components/ApiKeyModal';
-import BenchmarkStudio from './components/BenchmarkStudio';
-import BenchmarkStudio108 from './components/BenchmarkStudio108';
 import BenchmarkStudio200 from './components/BenchmarkStudio200';
 import AgenticPlaceholder from './components/AgenticPlaceholder';
 import { fetchAppConfig, sendChatMessage } from './api/client';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('chat');
-  const [benchmarkVersion, setBenchmarkVersion] = useState('200');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [chunksDrawerOpen, setChunksDrawerOpen] = useState(false);
   const [activeChunks, setActiveChunks] = useState([]);
@@ -135,57 +132,7 @@ export default function App() {
 
         {activeTab === 'benchmark' && (
           <div className="flex-1 flex flex-col">
-            {/* Version Switcher Bar */}
-            <div className="bg-slate-950 border-b border-slate-800/80 px-6 py-2 flex items-center justify-between text-xs">
-              <div className="flex items-center gap-2">
-                <span className="text-slate-400 font-medium">Benchmark Suite:</span>
-                <div className="flex bg-slate-900 p-0.5 rounded-lg border border-slate-800">
-                  <button
-                    onClick={() => setBenchmarkVersion('200')}
-                    className={`px-3 py-1 rounded-md font-semibold text-xs transition ${
-                      benchmarkVersion === '200'
-                        ? 'bg-purple-600 text-white shadow'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    200 Qs (180 Core + 20 Blended Boundary)
-                  </button>
-                  <button
-                    onClick={() => setBenchmarkVersion('108')}
-                    className={`px-3 py-1 rounded-md font-semibold text-xs transition ${
-                      benchmarkVersion === '108'
-                        ? 'bg-emerald-600 text-white shadow'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    108 Qs (Table 8 Ablation)
-                  </button>
-                  <button
-                    onClick={() => setBenchmarkVersion('20')}
-                    className={`px-3 py-1 rounded-md font-semibold text-xs transition ${
-                      benchmarkVersion === '20'
-                        ? 'bg-blue-600 text-white shadow'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    20 Qs (Pilot)
-                  </button>
-                </div>
-              </div>
-              <span className="text-slate-500 text-[11px] font-mono hidden sm:inline">
-                {benchmarkVersion === '200'
-                  ? '200 Questions: 180 Core 27-Category + 20 Cross-Category Tagging Stress Test'
-                  : (benchmarkVersion === '108' ? '108 Questions: 27 Categories × 4 Complexity Tiers' : 'Pilot 20-Question Golden Evaluation')}
-              </span>
-            </div>
-
-            {benchmarkVersion === '200' ? (
-              <BenchmarkStudio200 />
-            ) : (benchmarkVersion === '108' ? (
-              <BenchmarkStudio108 />
-            ) : (
-              <BenchmarkStudio />
-            ))}
+            <BenchmarkStudio200 />
           </div>
         )}
 

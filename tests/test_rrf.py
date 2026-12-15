@@ -1,6 +1,6 @@
 import unittest
-from retrieval import RetrievedChunk
-from src.retrieval.rrf_fusion import reciprocal_rank_fusion
+from Pipeline.retrieval.retriever import RetrievedChunk
+from Pipeline.retrieval.rrf_fusion import reciprocal_rank_fusion
 
 def create_dummy_chunk(chunk_id: str, title: str) -> RetrievedChunk:
     return RetrievedChunk(

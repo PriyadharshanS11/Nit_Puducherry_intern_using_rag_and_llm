@@ -1,5 +1,5 @@
 import unittest
-from src.fidelity.guard import check_fidelity
+from Pipeline.rewriting.guard import check_fidelity
 
 class TestFidelityGuard(unittest.TestCase):
     def test_fidelity_pass_on_valid_clinical_rewrite(self):

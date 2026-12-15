@@ -1,5 +1,5 @@
 import unittest
-from src.rewriter.inference import ClinicalQueryRewriter
+from Pipeline.rewriting.inference import ClinicalQueryRewriter
 
 class TestRewriterInference(unittest.TestCase):
     def setUp(self):

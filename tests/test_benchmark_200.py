@@ -6,8 +6,8 @@ import unittest
 from collections import Counter
 import pandas as pd
 
-from src.eval.benchmark_data_200 import get_all_benchmark_200_questions
-from src.eval.benchmark_engine_200 import (
+from scripts.retrieval.benchmark_data_200 import get_all_benchmark_200_questions
+from scripts.retrieval.benchmark_engine_200 import (
     compute_taxonomy_affinity,
     calculate_retrieval_metrics,
     score_chunk_pair_clinical,

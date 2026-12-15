@@ -1,6 +1,6 @@
 import unittest
-from src.eval.metrics import hit_at_k, recall_at_k, mrr, ndcg_at_k, compute_drift_rate, bootstrap_ci
-from src.fidelity.guard import FidelityResult
+from scripts.retrieval.metrics import hit_at_k, recall_at_k, mrr, ndcg_at_k, compute_drift_rate, bootstrap_ci
+from Pipeline.rewriting.guard import FidelityResult
 
 class TestEvalMetrics(unittest.TestCase):
     def test_hit_and_recall_at_k(self):

@@ -1,0 +1,201 @@
+id,category_11,tier,gold_in_top5_rrf,gold_in_top50_rrf,gold_in_top5_raw,fallback_triggered,a1_entity_recall,a1_citation_score,g1_entity_recall,bucket,retrieval_sub_bucket
+Q001,diagnosis,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q002,diagnosis,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q003,diagnosis,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q004,diagnosis,Hard Multi-Chunk,False,False,False,False,1.0,0.75,0.0,RETRIEVAL_FAIL,recall_problem
+Q005,diagnosis,Easy Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q006,diagnosis,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q007,diagnosis,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q008,general,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q009,general,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q010,general,Easy Multi-Chunk,False,False,False,False,0.5,0.75,0.5,RETRIEVAL_FAIL,recall_problem
+Q011,general,Hard Multi-Chunk,False,False,False,False,0.75,0.75,0.75,RETRIEVAL_FAIL,recall_problem
+Q012,general,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q013,general,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q014,general,Easy Multi-Chunk,False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q015,diagnosis,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q016,diagnosis,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q017,diagnosis,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q018,diagnosis,Hard Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q019,diagnosis,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q020,diagnosis,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q021,diagnosis,Easy Multi-Chunk,False,False,False,False,0.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q022,staging,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q023,staging,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q024,staging,Easy Multi-Chunk,False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q025,staging,Hard Multi-Chunk,False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q026,staging,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q027,staging,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q028,staging,Easy Multi-Chunk,False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q029,treatment,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q030,treatment,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q031,treatment,Easy Multi-Chunk,False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q032,treatment,Hard Multi-Chunk,False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q033,treatment,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q034,treatment,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q035,treatment,Easy Multi-Chunk,False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q036,treatment,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q037,treatment,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q038,treatment,Easy Multi-Chunk,False,False,False,False,0.75,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q039,treatment,Hard Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q040,treatment,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q041,treatment,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q042,treatment,Easy Multi-Chunk,False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q043,side_effects,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q044,side_effects,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q045,side_effects,Easy Multi-Chunk,False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q046,side_effects,Hard Multi-Chunk,False,False,False,False,0.6667,0.75,0.6667,RETRIEVAL_FAIL,recall_problem
+Q047,side_effects,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q048,side_effects,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q049,side_effects,Easy Multi-Chunk,False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q050,biomarker,Easy Single-Chunk,False,False,False,False,0.5,0.75,0.5,RETRIEVAL_FAIL,recall_problem
+Q051,biomarker,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q052,biomarker,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q053,biomarker,Hard Multi-Chunk,False,True,False,False,0.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q054,biomarker,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q055,biomarker,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q056,biomarker,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q057,general,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q058,general,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q059,general,Easy Multi-Chunk,False,True,False,False,0.5,0.75,0.5,RETRIEVAL_FAIL,ranking_problem
+Q060,general,Hard Multi-Chunk,False,False,False,False,0.0,0.75,0.5,RETRIEVAL_FAIL,recall_problem
+Q061,general,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q062,general,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q063,general,Easy Multi-Chunk,False,True,False,False,0.5,0.75,0.5,RETRIEVAL_FAIL,ranking_problem
+Q064,general,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q065,general,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q066,general,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q067,general,Hard Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q068,general,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q069,general,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q070,general,Easy Multi-Chunk,False,False,False,False,1.0,1.0,1.0,RETRIEVAL_FAIL,recall_problem
+Q071,epidemiology,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q072,epidemiology,Hard Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q073,epidemiology,Easy Multi-Chunk,False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q074,epidemiology,Hard Multi-Chunk,False,False,False,False,0.5,0.75,0.5,RETRIEVAL_FAIL,recall_problem
+Q075,epidemiology,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q076,epidemiology,Hard Single-Chunk,True,True,True,False,1.0,0.75,1.0,PASS,
+Q077,epidemiology,Easy Multi-Chunk,False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q078,pathology,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q079,pathology,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q080,pathology,Easy Multi-Chunk,False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q081,pathology,Hard Multi-Chunk,False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q082,pathology,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q083,pathology,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q084,pathology,Easy Multi-Chunk,False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q085,pathology,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q086,pathology,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q087,pathology,Easy Multi-Chunk,False,False,False,False,0.8,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q088,pathology,Hard Multi-Chunk,False,False,False,False,0.6,0.75,0.8,RETRIEVAL_FAIL,recall_problem
+Q089,pathology,Easy Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q090,pathology,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q091,pathology,Easy Multi-Chunk,False,True,False,False,0.8,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q092,prognosis,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q093,prognosis,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q094,prognosis,Easy Multi-Chunk,False,True,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q095,prognosis,Hard Multi-Chunk,False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q096,prognosis,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q097,prognosis,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q098,prognosis,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q099,epidemiology,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q100,epidemiology,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q101,epidemiology,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q102,epidemiology,Hard Multi-Chunk,False,False,False,False,0.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q103,epidemiology,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q104,epidemiology,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q105,epidemiology,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q106,pathology,Easy Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q107,pathology,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q108,pathology,Easy Multi-Chunk,False,False,False,False,0.75,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q109,pathology,Hard Multi-Chunk,False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q110,pathology,Easy Single-Chunk,False,False,False,False,1.0,1.0,1.0,RETRIEVAL_FAIL,recall_problem
+Q111,pathology,Hard Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q112,pathology,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q113,investigation,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q114,investigation,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q115,investigation,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q116,investigation,Hard Multi-Chunk,False,False,False,False,0.5,0.75,0.5,RETRIEVAL_FAIL,recall_problem
+Q117,investigation,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q118,investigation,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q119,investigation,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q120,biomarker,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q121,biomarker,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q122,biomarker,Easy Multi-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q123,biomarker,Hard Multi-Chunk,False,False,False,False,0.5,0.75,0.5,RETRIEVAL_FAIL,recall_problem
+Q124,biomarker,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q125,biomarker,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q126,biomarker,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q127,treatment,Easy Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q128,treatment,Hard Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q129,treatment,Easy Multi-Chunk,False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q130,treatment,Hard Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q131,treatment,Easy Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q132,treatment,Hard Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q133,treatment,Easy Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q134,treatment,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q135,treatment,Easy Multi-Chunk,False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q136,treatment,Hard Multi-Chunk,False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q137,treatment,Easy Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q138,treatment,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q139,prognosis,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q140,prognosis,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q141,prognosis,Easy Multi-Chunk,False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q142,prognosis,Hard Multi-Chunk,False,False,False,False,0.5,0.75,0.5,RETRIEVAL_FAIL,recall_problem
+Q143,prognosis,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q144,prognosis,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q145,prognosis,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q146,prognosis,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q147,prognosis,Easy Multi-Chunk,False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q148,prognosis,Hard Multi-Chunk,False,False,False,False,0.6667,0.75,0.6667,RETRIEVAL_FAIL,recall_problem
+Q149,prognosis,Easy Single-Chunk,False,False,False,False,1.0,1.0,1.0,RETRIEVAL_FAIL,recall_problem
+Q150,prognosis,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q151,investigation,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q152,investigation,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q153,investigation,Easy Multi-Chunk,False,False,False,False,0.3333,0.75,0.3333,RETRIEVAL_FAIL,recall_problem
+Q154,investigation,Hard Multi-Chunk,False,False,False,False,0.6667,0.75,0.3333,RETRIEVAL_FAIL,recall_problem
+Q155,investigation,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q156,investigation,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q157,mechanism,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q158,mechanism,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q159,mechanism,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q160,mechanism,Hard Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q161,mechanism,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q162,mechanism,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q163,staging,Easy Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q164,staging,Hard Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q165,staging,Easy Multi-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q166,staging,Hard Multi-Chunk,False,False,False,False,0.75,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q167,staging,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q168,staging,Hard Single-Chunk,False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q169,side_effects,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q170,side_effects,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q171,side_effects,Easy Multi-Chunk,False,False,False,False,0.6667,1.0,1.0,RETRIEVAL_FAIL,recall_problem
+Q172,side_effects,Hard Multi-Chunk,False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q173,side_effects,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q174,side_effects,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q175,general,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q176,general,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q177,general,Easy Multi-Chunk,False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q178,general,Hard Multi-Chunk,False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q179,general,Easy Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q180,general,Hard Single-Chunk,False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q181,general,Blended Boundary (EM),False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q182,general,Blended Boundary (EM),False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q183,general,Blended Boundary (EM),False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q184,general,Blended Boundary (EM),False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q185,general,Blended Boundary (EM),False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q186,general,Blended Boundary (EM),False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q187,general,Blended Boundary (EM),False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q188,general,Blended Boundary (EM),False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q189,general,Blended Boundary (EM),False,False,False,False,0.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q190,general,Blended Boundary (EM),False,True,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,ranking_problem
+Q191,general,Blended Boundary (EM),False,False,False,False,1.0,0.75,0.0,RETRIEVAL_FAIL,recall_problem
+Q192,general,Blended Boundary (EM),False,False,False,False,1.0,0.75,0.5,RETRIEVAL_FAIL,recall_problem
+Q193,general,Blended Boundary (EM),False,False,False,False,1.0,1.0,1.0,RETRIEVAL_FAIL,recall_problem
+Q194,general,Blended Boundary (EM),False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q195,general,Blended Boundary (EM),False,False,False,False,0.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q196,general,Blended Boundary (EM),False,False,False,False,0.6667,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q197,general,Blended Boundary (EM),False,False,False,False,1.0,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q198,general,Blended Boundary (EM),False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q199,general,Blended Boundary (EM),False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem
+Q200,general,Blended Boundary (EM),False,False,False,False,0.5,0.75,1.0,RETRIEVAL_FAIL,recall_problem

@@ -16,21 +16,14 @@ from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from laqa import laqa
-from retrieval import ClinicalRetriever, RetrievalResponse
-from src.rewriter.inference import ClinicalQueryRewriter
-from src.retrieval.rrf_fusion import DualQueryRRFRetriever
-from src.llm import LLMFactory, MissingAPIKeyError, load_app_config, save_app_config
-from src.eval.benchmark_engine import run_retrieval_benchmark, load_cached_benchmark, RESULTS_CSV_PATH
-from src.eval.benchmark_engine_108 import (
-    run_full_108_benchmark,
-    load_cached_108_benchmark,
-    RESULTS_108_CSV
-)
-from src.eval.benchmark_engine_200 import (
+from Pipeline.retrieval.retriever import ClinicalRetriever, RetrievalResponse
+from Pipeline.rewriting.inference import ClinicalQueryRewriter
+from Pipeline.retrieval.rrf_fusion import DualQueryRRFRetriever
+from Pipeline.llm import LLMFactory, MissingAPIKeyError, load_app_config, save_app_config
+from scripts.retrieval.benchmark_engine_200 import (
     run_full_200_benchmark,
     load_cached_200_benchmark,
-    RESULTS_200_CSV
+    RESULTS_200_CSV,
 )
 
 app = FastAPI(
@@ -57,7 +50,7 @@ _rrf_retriever = None
 def get_rag_services():
     global _retriever, _rl_rewriter, _rrf_retriever
     if _retriever is None:
-        _retriever = ClinicalRetriever(analyzer=laqa)
+        _retriever = ClinicalRetriever()
     if _rl_rewriter is None:
         _rl_rewriter = ClinicalQueryRewriter()
     if _rrf_retriever is None:
@@ -136,53 +129,34 @@ def handle_chat(req: ChatRequest):
     retriever_inst, rl_rewriter_inst, rrf_retriever_inst = get_rag_services()
     t_start = time.perf_counter()
 
-    mode = req.retrieval_mode.lower()
-    is_rl = "rl" in mode
-
-    retrieved_chunks = []
     diagnostics = {
-        "mode": "RL Rewriter (RRR + RRF)" if is_rl else "LAQA Rule Analyzer",
+        "mode": "RL Vanilla (RRR + RRF)",
         "raw_query": query,
         "rewritten_query": None,
         "fidelity_pass": True,
         "fidelity_reasons": []
     }
 
-    if is_rl:
-        # 1. RL Query Reformulation
-        t0 = time.perf_counter()
-        rl_res = rl_rewriter_inst.rewrite(query)
-        t_rewrite = (time.perf_counter() - t0) * 1000
+    # 1. RL Query Reformulation
+    t0 = time.perf_counter()
+    rl_res = rl_rewriter_inst.rewrite(query)
+    t_rewrite = (time.perf_counter() - t0) * 1000
 
-        diagnostics["rewritten_query"] = rl_res.rewritten_query
-        diagnostics["effective_query"] = rl_res.effective_query
-        diagnostics["fidelity_pass"] = rl_res.fidelity_result.ok
-        diagnostics["fidelity_similarity"] = rl_res.fidelity_result.similarity_score
-        diagnostics["fidelity_reasons"] = rl_res.fidelity_result.reasons
-        diagnostics["fallback_triggered"] = rl_res.fallback_triggered
+    diagnostics["rewritten_query"] = rl_res.rewritten_query
+    diagnostics["effective_query"] = rl_res.effective_query
+    diagnostics["fidelity_pass"] = rl_res.fidelity_result.ok
+    diagnostics["fidelity_similarity"] = rl_res.fidelity_result.similarity_score
+    diagnostics["fidelity_reasons"] = rl_res.fidelity_result.reasons
+    diagnostics["fallback_triggered"] = rl_res.fallback_triggered
 
-        # 2. Dual Retrieval with RRF
-        t1 = time.perf_counter()
-        rrf_res = rrf_retriever_inst.retrieve_fused(query, rl_res.effective_query, top_k=req.k)
-        t_ret = (time.perf_counter() - t1) * 1000
+    # 2. Dual Retrieval with RRF (RL Vanilla)
+    t1 = time.perf_counter()
+    rrf_res = rrf_retriever_inst.retrieve_fused(query, rl_res.effective_query, top_k=req.k)
+    t_ret = (time.perf_counter() - t1) * 1000
 
-        retrieved_chunks = rrf_res.chunks
-        diagnostics["rrf_scores"] = rrf_res.rrf_scores
-        diagnostics["provenance"] = rrf_res.provenance
-    else:
-        # Standard LAQA Pipeline
-        t0 = time.perf_counter()
-        laqa_res = laqa.analyze(query)
-        t_rewrite = (time.perf_counter() - t0) * 1000
-
-        diagnostics["laqa_normalized"] = laqa_res.normalized_query
-        diagnostics["cancer_type"] = laqa_res.cancer_type
-        diagnostics["question_category"] = laqa_res.question_category
-
-        t1 = time.perf_counter()
-        ret_res = retriever_inst.retrieve(laqa_res, top_k=req.k)
-        t_ret = (time.perf_counter() - t1) * 1000
-        retrieved_chunks = ret_res.chunks
+    retrieved_chunks = rrf_res.chunks
+    diagnostics["rrf_scores"] = rrf_res.rrf_scores
+    diagnostics["provenance"] = rrf_res.provenance
 
     # Format chunks for JSON response
     serialized_chunks = []
@@ -251,93 +225,6 @@ def handle_chat(req: ChatRequest):
 
 class BenchmarkRunRequest(BaseModel):
     k: int = Field(default=5, ge=1, le=10)
-
-
-@app.get("/api/benchmark")
-def get_retrieval_benchmark():
-    """Returns the benchmark report from cache or executes if cache missing."""
-    cached = load_cached_benchmark()
-    if cached is not None:
-        return cached
-
-    # If no cache exists, run benchmark
-    report = run_retrieval_benchmark(top_k=5, save_cache=True)
-    return report
-
-
-@app.post("/api/benchmark/run")
-def trigger_retrieval_benchmark(req: BenchmarkRunRequest = BenchmarkRunRequest()):
-    """Triggers a fresh live dual-retrieval benchmark evaluation across all 20 questions."""
-    try:
-        report = run_retrieval_benchmark(top_k=req.k, save_cache=True)
-        return {
-            "status": "success",
-            "message": f"Successfully evaluated 20 questions with K={req.k}",
-            "data": report
-        }
-    except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Benchmark execution failed: {str(e)}"
-        )
-
-
-@app.get("/api/benchmark/export")
-def export_benchmark_csv():
-    """Downloads the benchmark matrix as an Excel-compatible CSV file."""
-    if not os.path.exists(RESULTS_CSV_PATH):
-        # Generate if not exists
-        run_retrieval_benchmark(top_k=5, save_cache=True)
-
-    return FileResponse(
-        path=RESULTS_CSV_PATH,
-        filename="retrieval_benchmark_laqa_vs_rl.csv",
-        media_type="text/csv"
-    )
-
-
-# -------------------------------------------------------------
-# 108-Question 27-Category 4-Way Ablation Benchmark Endpoints
-# -------------------------------------------------------------
-@app.get("/api/benchmark/108")
-def get_benchmark_108():
-    """Returns the 108-question 4-way ablation benchmark report from cache or executes if cache missing."""
-    cached = load_cached_108_benchmark()
-    if cached is not None:
-        return cached
-
-    report = run_full_108_benchmark(top_k=5, save_cache=True)
-    return report
-
-
-@app.post("/api/benchmark/108/run")
-def trigger_benchmark_108(req: BenchmarkRunRequest = BenchmarkRunRequest()):
-    """Triggers a fresh live 4-way ablation benchmark evaluation across all 108 questions."""
-    try:
-        report = run_full_108_benchmark(top_k=req.k, save_cache=True)
-        return {
-            "status": "success",
-            "message": f"Successfully evaluated 108 questions across 27 categories with K={req.k}",
-            "data": report
-        }
-    except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"108-question benchmark execution failed: {str(e)}"
-        )
-
-
-@app.get("/api/benchmark/108/export")
-def export_benchmark_108_csv():
-    """Downloads the 108-question 4-way ablation benchmark matrix as an Excel-compatible CSV file."""
-    if not os.path.exists(RESULTS_108_CSV):
-        run_full_108_benchmark(top_k=5, save_cache=True)
-
-    return FileResponse(
-        path=RESULTS_108_CSV,
-        filename="retrieval_benchmark_108_questions.csv",
-        media_type="text/csv"
-    )
 
 
 # -------------------------------------------------------------
